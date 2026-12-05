@@ -28,3 +28,6 @@ dist-ssr
 # Cloudflare Worker local dev
 .dev.vars*
 .wrangler
+
+# Native widget build output
+widgets/*/build/

@@ -1,35 +1,51 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { DB, addTask as storeAddTask, updateTask, deleteTask } from '../../composables/useStore.js'
-import { uid, fmtDate, overdue, today } from '../../utils/date.js'
+import { uid, fmtDate, overdue, localDate } from '../../utils/date.js'
 import { confetti } from '../../composables/useConfetti.js'
 import AppIcon from '../ui/AppIcon.vue'
 
-const tFilter = ref('all')
+const tFilter = ref('log')
 const tInput = ref('')
 const tPri = ref('medium')
-const tDue = ref(today())
+const tDue = ref(localDate())
 const tBacklog = ref(false)
 
-const fDate = ref(today())
+const fDate = ref(localDate())
 
-const todayCount   = computed(() => DB.tasks.filter(x => x.due === today() && !x.done).length)
+const todayCount   = computed(() => DB.tasks.filter(x => x.due === localDate() && !x.done).length)
 const backlogCount = computed(() => DB.tasks.filter(x => !x.due && !x.done).length)
 
 const filtered = computed(() => {
   if (tFilter.value === 'active')  return DB.tasks.filter(x => !x.done)
   if (tFilter.value === 'done')    return DB.tasks.filter(x => x.done)
-  if (tFilter.value === 'today')   return DB.tasks.filter(x => x.due === today())
+  if (tFilter.value === 'today')   return DB.tasks.filter(x => x.due === localDate())
   if (tFilter.value === 'date')    return DB.tasks.filter(x => x.due === fDate.value)
   if (tFilter.value === 'backlog') return DB.tasks.filter(x => !x.due)
   return DB.tasks
+})
+
+function dayLabel(date) {
+  if (!date) return 'Backlog'
+  if (date === localDate()) return 'Hari ini'
+  return new Date(date + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' })
+}
+
+// Today first, then history (newest first), then upcoming, then backlog.
+const logGroups = computed(() => {
+  const now = localDate()
+  const byDate = {}
+  for (const t of [...DB.tasks].sort((a, b) => a.at - b.at)) (byDate[t.due || ''] ||= []).push(t)
+  const dates = Object.keys(byDate).filter(Boolean).sort()
+  const order = [...dates.filter(d => d <= now).reverse(), ...dates.filter(d => d > now), ...(byDate[''] ? [''] : [])]
+  return order.map(date => ({ date, label: dayLabel(date), items: byDate[date], done: byDate[date].filter(t => t.done).length }))
 })
 
 function addTask() {
   if (!tInput.value.trim()) return
   const due = tBacklog.value ? '' : tDue.value
   storeAddTask({ id: uid(), title: tInput.value.trim(), pri: tPri.value, due, done: false, at: Date.now() })
-  tInput.value = ''; tDue.value = today(); tBacklog.value = false
+  tInput.value = ''; tDue.value = localDate(); tBacklog.value = false
 }
 function toggleTask(id) {
   const t = DB.tasks.find(x => x.id === id)
@@ -39,6 +55,7 @@ function delTask(id) { deleteTask(id) }
 function setFilter(f) { tFilter.value = f }
 
 const EMPTY = {
+  log:     { ee: '🌟', h: 'Belum ada task',       p: 'Tambah task pertamamu di atas ↑' },
   all:     { ee: '🌟', h: 'No tasks here!',      p: 'Add your first task above ↑' },
   active:  { ee: '🌟', h: 'Nothing active',      p: 'All caught up — nice work!' },
   today:   { ee: '☀️', h: 'Nothing due today',   p: 'Enjoy the breathing room, or pull one from backlog' },
@@ -79,6 +96,7 @@ const EMPTY = {
     </div>
 
     <div class="ftabs">
+      <button class="ftab" :class="{ active: tFilter === 'log' }"     @click="setFilter('log')">Log</button>
       <button class="ftab" :class="{ active: tFilter === 'all' }"     @click="setFilter('all')">All</button>
       <button class="ftab" :class="{ active: tFilter === 'active' }"  @click="setFilter('active')">Active</button>
       <button class="ftab" :class="{ active: tFilter === 'today' }"   @click="setFilter('today')">☀️ Today{{ todayCount ? ` (${todayCount})` : '' }}</button>
@@ -90,11 +108,22 @@ const EMPTY = {
     <div v-if="tFilter === 'date'" class="date-bar">
       <label>Showing tasks due on</label>
       <input type="date" v-model="fDate"/>
-      <button class="date-today" @click="fDate = today()">Today</button>
+      <button class="date-today" @click="fDate = localDate()">Today</button>
     </div>
 
-    <div class="task-list">
-      <template v-if="filtered.length">
+    <div v-if="tFilter === 'log' && logGroups.length" class="log">
+      <section v-for="g in logGroups" :key="g.date" class="log-day">
+        <header><h3>{{ g.label }}</h3><span>{{ g.done }}/{{ g.items.length }}</span></header>
+        <div v-for="x in g.items" :key="x.id" class="log-row" :class="{ done: x.done }">
+          <div class="chk" :class="{ on: x.done }" @click="toggleTask(x.id)">{{ x.done ? '✓' : '' }}</div>
+          <span class="task-title" @click="toggleTask(x.id)">{{ x.title }}</span>
+          <button class="del-btn" @click="delTask(x.id)"><AppIcon name="trash" :size="14" /></button>
+        </div>
+      </section>
+    </div>
+
+    <div v-else class="task-list">
+      <template v-if="tFilter !== 'log' && filtered.length">
         <div v-for="x in filtered" :key="x.id" class="task-item" :class="{ done: x.done }">
           <div class="chk" :class="{ on: x.done }" @click="toggleTask(x.id)">{{ x.done ? '✓' : '' }}</div>
           <span class="task-title">{{ x.title }}</span>
@@ -142,6 +171,17 @@ const EMPTY = {
 .date-today:hover { background:rgba(251,191,36,.22) }
 
 .backlog-chip { color:var(--muted); opacity:.75 }
+
+.log { display:flex; flex-direction:column; gap:12px; margin-top:12px }
+.log-day { background:var(--surface); border-radius:var(--r-sm); padding:12px 16px; box-shadow:var(--sh) }
+.log-day header { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px }
+.log-day h3 { font-family:'Fredoka One',cursive; font-size:15px }
+.log-day header span { font-size:12px; font-weight:900; color:var(--muted) }
+.log-row { display:flex; align-items:center; gap:12px; padding:6px 0 }
+.log-row .task-title { cursor:pointer; min-width:0; overflow-wrap:anywhere }
+.log-row.done .task-title { text-decoration:line-through; color:var(--muted) }
+.log-row:hover .del-btn { opacity:1 }
+.log-row .del-btn { padding:4px }
 
 .task-list { display:flex; flex-direction:column; gap:8px }
 .task-item { background:var(--surface); border-radius:var(--r-sm); padding:12px 16px; display:flex; align-items:center; gap:12px; box-shadow:var(--sh); border:2px solid transparent; transition:all .18s; animation:fadeUp .22s ease }

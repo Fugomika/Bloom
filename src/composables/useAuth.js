@@ -31,6 +31,11 @@ export async function signInWithGoogle() {
   if (error) throw error
 }
 
+export async function setPassword(password) {
+  const { error } = await supabase.auth.updateUser({ password })
+  if (error) throw error
+}
+
 export async function signOut() {
   await supabase.auth.signOut()
 }

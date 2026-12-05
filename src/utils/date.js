@@ -32,7 +32,7 @@ export function fmtYM(ym) {
 }
 
 export function overdue(d) {
-  return d && d < today()
+  return d && d < localDate()
 }
 
 export function streak(ins) {

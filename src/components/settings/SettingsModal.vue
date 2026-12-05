@@ -1,11 +1,26 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { DB, ALL_SECTIONS, MOBILE_NAV_MAX, saveSettings } from '../../composables/useStore.js'
 import { activeSection, go } from '../../composables/useNavigation.js'
+import { user, setPassword } from '../../composables/useAuth.js'
 import AppIcon from '../ui/AppIcon.vue'
 
 defineProps({ open: Boolean })
 const emit = defineEmits(['close'])
+
+const newPassword = ref('')
+const passwordMsg = ref('')
+
+async function savePassword() {
+  if (newPassword.value.length < 8) { passwordMsg.value = 'Minimal 8 karakter'; return }
+  try {
+    await setPassword(newPassword.value)
+    newPassword.value = ''
+    passwordMsg.value = 'Tersimpan. Pakai email dan password ini di widget.'
+  } catch (e) {
+    passwordMsg.value = e.message
+  }
+}
 
 const SECTION_META = {
   tasks:     { icon: 'tasks',        label: 'Tasks',     grad: 'linear-gradient(135deg,#10B981,#059669)' },
@@ -101,6 +116,16 @@ function toggleMobileNav(key) {
           <span class="stog-check">{{ DB.settings.mobileNavSections.includes(s.key) ? '✓' : '' }}</span>
         </button>
       </div>
+
+      <div class="mnav-divider"></div>
+
+      <div class="mnav-head"><span>Password untuk Widget</span></div>
+      <p class="smodal-sub">Widget Mac dan Android login pakai {{ user?.email }} dan password ini. Login Google di web tetap jalan.</p>
+      <form class="form-row" @submit.prevent="savePassword">
+        <input type="password" v-model="newPassword" autocomplete="new-password" placeholder="Password baru" style="flex:1;min-width:0"/>
+        <button class="btn btn-ghost" type="submit">Simpan</button>
+      </form>
+      <p v-if="passwordMsg" class="smodal-hint">{{ passwordMsg }}</p>
 
       <div class="modal-foot">
         <button class="btn btn-sun" @click="emit('close')">Done</button>
