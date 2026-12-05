@@ -36,7 +36,7 @@ const NAV = computed(() =>
 
 <template>
   <aside class="sidebar">
-    <div class="logo"><BloomLogo :size="28" /><span class="logo-text">Bloom</span></div>
+    <div class="logo"><BloomLogo :size="34" /><span class="logo-text">Bloom</span></div>
     <div class="nav-lbl">Menu</div>
     <button
       v-for="n in NAV" :key="n.s"
@@ -56,6 +56,10 @@ const NAV = computed(() =>
         <span class="nav-icon" style="background:rgba(255,255,255,.08)"><AppIcon name="sliders" :size="14" /></span>
         <span>Customize</span>
       </button>
+      <a class="foot-btn" href="/downloads/bloom-widget.apk" download="bloom-widget.apk" title="Download APK Android">
+        <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span>
+        <span>Download APK</span>
+      </a>
       <button class="foot-btn signout-btn" @click="emit('signout')" title="Sign out">
         <span class="nav-icon" style="background:rgba(255,255,255,.08)"><AppIcon name="logout" :size="14" /></span>
         <span>Sign out</span>
@@ -71,7 +75,7 @@ const NAV = computed(() =>
 .sidebar::-webkit-scrollbar { display:none }
 .logo { display:flex; align-items:center; gap:10px; padding:4px 12px 18px; font-family:var(--display); font-weight:800; font-size:25px; letter-spacing:-.02em; color:#fff }
 .nav-lbl { display:none }
-.nav-btn, .foot-btn { width:100%; display:flex; align-items:center; gap:11px; padding:7px 12px; border-radius:13px; border:none; background:none; cursor:pointer; color:rgba(255,255,255,.68); font-family:var(--body); font-size:13.5px; font-weight:600; text-align:left; flex-shrink:0; transition:background .15s,color .15s }
+.nav-btn, .foot-btn { text-decoration:none; width:100%; display:flex; align-items:center; gap:11px; padding:7px 12px; border-radius:13px; border:none; background:none; cursor:pointer; color:rgba(255,255,255,.68); font-family:var(--body); font-size:13.5px; font-weight:600; text-align:left; flex-shrink:0; transition:background .15s,color .15s }
 .nav-btn:hover, .foot-btn:hover { background:var(--sidebar-hover); color:#fff }
 .nav-btn.active { background:var(--sun); color:var(--sidebar); font-weight:800 }
 .nav-icon { width:24px; height:24px; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:none !important }

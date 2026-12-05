@@ -1,4 +1,5 @@
 <script setup>
+import ApkButton from '../ui/ApkButton.vue'
 import { ref } from 'vue'
 import { signIn, signUp, signInWithGoogle } from '../../composables/useAuth.js'
 import AppIcon from '../ui/AppIcon.vue'
@@ -103,6 +104,8 @@ async function google() {
         Continue with Google
       </button>
 
+      <ApkButton class="login-apk" />
+
       <div class="toggle-row">
         <span>{{ isSignUp ? 'Already have an account?' : "Don't have one yet?" }}</span>
         <button class="toggle-btn" @click="toggle">
@@ -120,10 +123,11 @@ async function google() {
   width: 100%;
   background: transparent;
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: 24px;
   box-sizing: border-box;
 }
@@ -132,12 +136,13 @@ async function google() {
 
 /* Card */
 .login-card {
+  border: 2.5px solid var(--ink);
   background: rgba(255,255,255,.92);
   border-radius: 28px;
   padding: 40px 36px 32px;
   width: 100%;
   max-width: 400px;
-  box-shadow: var(--sh-lg);
+  box-shadow: 0 8px 0 var(--ink);
   position: relative;
   z-index: 1;
   animation: cardIn .5s cubic-bezier(.34,1.56,.64,1) both;
@@ -335,4 +340,9 @@ async function google() {
 @media (pointer: coarse) {
   .field input { font-size: 16px }
 }
+.login-apk { width: 100%; margin-bottom: 18px }
+.login-card::before, .login-card::after { content: ''; position: absolute; pointer-events: none; background: bottom / contain no-repeat }
+.login-card::before { width: 110px; height: 138px; left: -76px; bottom: -8px; background-image: url(/art/flower.svg); transform: rotate(-9deg) }
+.login-card::after { width: 96px; height: 120px; right: -66px; bottom: -8px; background-image: url(/art/flower.svg); transform: rotate(11deg) }
+@media (max-width: 600px) { .login-card::before, .login-card::after { display: none } }
 </style>

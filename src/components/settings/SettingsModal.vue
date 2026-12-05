@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { DB, ALL_SECTIONS, MOBILE_NAV_MAX, saveSettings } from '../../composables/useStore.js'
 import { activeSection, go } from '../../composables/useNavigation.js'
 import { user, setPassword } from '../../composables/useAuth.js'
+import ApkButton from '../ui/ApkButton.vue'
 import AppIcon from '../ui/AppIcon.vue'
 
 defineProps({ open: Boolean })
@@ -126,6 +127,7 @@ function toggleMobileNav(key) {
         <button class="btn btn-ghost" type="submit">Simpan</button>
       </form>
       <p v-if="passwordMsg" class="smodal-hint">{{ passwordMsg }}</p>
+      <ApkButton />
 
       <div class="modal-foot">
         <button class="btn btn-sun" @click="emit('close')">Done</button>

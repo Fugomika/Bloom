@@ -199,12 +199,75 @@ enum Palette {
     static var sky: LinearGradient {
         let hour = Calendar.current.component(.hour, from: Date())
         let (top, bottom): (Color, Color) = switch hour {
-        case 5..<11: (Color(red: 0.66, green: 0.85, blue: 0.96), Color(red: 1.0, green: 0.92, blue: 0.77))
-        case 11..<15: (Color(red: 0.58, green: 0.80, blue: 0.96), Color(red: 0.93, green: 0.97, blue: 0.93))
+        case 5..<11: (Color(red: 0.44, green: 0.76, blue: 0.97), Color(red: 1.0, green: 0.90, blue: 0.60))
+        case 11..<15: (Color(red: 0.33, green: 0.72, blue: 0.97), Color(red: 0.90, green: 0.98, blue: 0.85))
         case 15..<18: (Color(red: 0.73, green: 0.74, blue: 0.92), Color(red: 1.0, green: 0.83, blue: 0.63))
         default: (Color(red: 0.58, green: 0.64, blue: 0.85), Color(red: 0.86, green: 0.85, blue: 0.94))
         }
         return LinearGradient(colors: [top, bottom], startPoint: .top, endPoint: .bottom)
+    }
+}
+
+struct Art: View {
+    let name: String
+    var body: some View {
+        if let url = Bundle.main.url(forResource: name, withExtension: "svg"), let image = NSImage(contentsOf: url) {
+            Image(nsImage: image).resizable().scaledToFit().accessibilityHidden(true)
+        }
+    }
+}
+
+struct Sticker: ButtonStyle {
+    var fill = Color.white
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 10)
+        let lift: CGFloat = configuration.isPressed ? 0 : 3
+        configuration.label
+            .font(.system(size: 12, weight: .heavy, design: .rounded))
+            .foregroundStyle(Palette.ink)
+            .lineLimit(1)
+            .padding(.horizontal, 11)
+            .padding(.vertical, 6)
+            .background(fill, in: shape)
+            .overlay(shape.stroke(Palette.ink, lineWidth: 2))
+            .background(shape.fill(Palette.ink).offset(y: lift))
+            .offset(y: 3 - lift)
+    }
+}
+
+struct StickerCheck: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        Button { configuration.isOn.toggle() } label: {
+            HStack(spacing: 8) {
+                RoundedRectangle(cornerRadius: 5)
+                    .fill(configuration.isOn ? Palette.petal : .white)
+                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(Palette.ink, lineWidth: 2))
+                    .overlay { if configuration.isOn { Image(systemName: "checkmark").font(.system(size: 10, weight: .black)) } }
+                    .frame(width: 17, height: 17)
+                configuration.label.font(.system(size: 13, weight: .semibold, design: .rounded))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+struct Header: View {
+    @ObservedObject var store: Store
+    private var night: Bool {
+        let hour = Calendar.current.component(.hour, from: Date())
+        return hour < 5 || hour >= 18
+    }
+    var body: some View {
+        HStack(spacing: 10) {
+            Art(name: night ? "moon" : "sun").frame(width: 46, height: 46)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Bloom").font(.system(size: 22, weight: .black, design: .rounded))
+                if !store.menuTitle.isEmpty { Text("\(store.menuTitle) selesai hari ini").font(.system(size: 12, weight: .semibold, design: .rounded)) }
+            }
+            Spacer()
+            Art(name: "flower").frame(width: 38, height: 48)
+        }
     }
 }
 
@@ -218,7 +281,7 @@ struct LoginForm: View {
             Text("Login ke Bloom").font(.headline)
             TextField("Email", text: $email)
             SecureField("Password widget", text: $password).onSubmit(submit)
-            Button("Masuk", action: submit)
+            Button("Masuk", action: submit).buttonStyle(Sticker(fill: Palette.petal))
             Text("Buat password di bloom.fugomika.dev → Customize → Password untuk Widget")
                 .font(.caption).foregroundStyle(.secondary)
         }
@@ -269,7 +332,8 @@ struct TaskList: View {
                 }
                 .padding(12)
             }
-            .background(.white.opacity(0.88), in: RoundedRectangle(cornerRadius: 14))
+            .background(Color(red: 1.0, green: 0.99, blue: 0.96), in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Palette.ink, lineWidth: 2))
         }
     }
 }
@@ -283,23 +347,25 @@ struct Panel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+            Header(store: store)
             if store.session == nil { LoginForm(store: store) } else { TaskList(store: store) }
             if !store.error.isEmpty { Text(store.error).font(.caption).foregroundStyle(.red) }
             if !isDesktop {
-                Divider()
                 Toggle("Tampilkan di desktop", isOn: $pinned)
+                    .toggleStyle(StickerCheck())
                     .onChange(of: pinned) { _, on in desktop.set(on) }
                 Toggle("Buka saat login", isOn: $openAtLogin)
+                    .toggleStyle(StickerCheck())
                     .onChange(of: openAtLogin) { _, on in
                         do { try on ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister() }
                         catch { store.error = error.localizedDescription }
                     }
                 HStack {
-                    Button("Refresh") { Task { await store.reload() } }
-                    Button("Web") { NSWorkspace.shared.open(URL(string: "https://bloom.fugomika.dev")!) }
+                    Button("Refresh") { Task { await store.reload() } }.buttonStyle(Sticker(fill: Palette.petal))
+                    Button("Web") { NSWorkspace.shared.open(URL(string: "https://bloom.fugomika.dev")!) }.buttonStyle(Sticker())
                     Spacer()
-                    if store.session != nil { Button("Logout") { store.signOut() } }
-                    Button("Quit") { NSApp.terminate(nil) }
+                    if store.session != nil { Button("Logout") { store.signOut() }.buttonStyle(Sticker()) }
+                    Button("Quit") { NSApp.terminate(nil) }.buttonStyle(Sticker(fill: Color(red: 1.0, green: 0.54, blue: 0.49)))
                 }
             }
         }
@@ -376,7 +442,7 @@ struct BloomWidgetApp: App {
     var body: some Scene {
         MenuBarExtra {
             Panel(store: delegate.store, desktop: delegate.desktop, isDesktop: false)
-                .frame(width: 320, height: 500)
+                .frame(width: 320, height: 540)
         } label: {
             MenuLabel(store: delegate.store)
         }

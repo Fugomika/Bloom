@@ -16,3 +16,9 @@ Satu elemen yang menonjol, yaitu background `src/components/layout/SkyBackground
 
 ## Hal teknis
 `SkyBackground` memakai `z-index:-1`. Jangan beri `z-index` pada `.main`, karena modal di dalamnya akan tertutup bottom nav.
+
+## Lapisan stiker (iterasi kedua)
+- Garis tinta tebal + bayangan padat, ditulis sekali di bagian bawah `global.css` dengan awalan `#app` supaya menang atas style scoped komponen. Hati-hati dengan nama class umum: `.field` dipakai form login **dan** SVG ladang, jadi selalu pakai `.login-form .field`.
+- Karakter SVG ada di `public/art/`; versi Android berupa vector drawable `widgets/android/res/drawable/art_*.xml`.
+- Icon Android sekarang adaptive icon, kelopaknya sengaja melewati mask supaya bentuk icon terisi penuh.
+- Tombol download APK: `src/components/ui/ApkButton.vue`.

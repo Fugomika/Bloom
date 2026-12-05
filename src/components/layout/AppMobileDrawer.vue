@@ -1,4 +1,5 @@
 <script setup>
+import ApkButton from '../ui/ApkButton.vue'
 import AppIcon from '../ui/AppIcon.vue'
 
 defineProps({
@@ -28,7 +29,8 @@ const emit = defineEmits(['navigate', 'close', 'signout'])
         <span class="mdi-label">{{ meta[s].label }}</span>
       </button>
       <div class="mdrawer-divider"></div>
-      <button class="mdrawer-item mdrawer-signout" @click="emit('signout')">
+      <ApkButton />
+        <button class="mdrawer-item mdrawer-signout" @click="emit('signout')">
         <span class="mdi-icon"><AppIcon name="logout" :size="18" /></span>
         <span class="mdi-label">Sign out</span>
       </button>

@@ -9,9 +9,10 @@
   --coral:#F27438; --coral-lt:#FFE8DB;
   --red:#E5484D; --red-lt:#FDE6E7;
   --purple:#7C66DC; --purple-lt:#ECE8FC;
-  --bg:#F1F5EF; --surface:rgba(255,255,255,.9);
+  --bg:#F1F5EF; --surface:#FFFDF4;
   --sidebar:#14241D; --sidebar-hover:rgba(255,255,255,.07); --sidebar-active:var(--sun);
   --text:#14241D; --muted:#4E5D55; --border:rgba(20,36,29,.09);
+  --ink:#14241D;
   --r:22px; --r-sm:14px; --r-xs:9px;
   --sh:0 1px 2px rgba(20,36,29,.06),0 8px 24px -14px rgba(20,36,29,.22);
   --sh-md:0 14px 34px -16px rgba(20,36,29,.3);
@@ -183,3 +184,36 @@ input:focus,textarea:focus,select:focus {
   input[type=tel],input[type=url],input[type=number],input[type=date],
   textarea,select { font-size:16px }
 }
+
+/* ── STICKER LAYER ──
+   #app raises specificity above the scoped component styles it restyles */
+#app :is(.card,.log-day,.task-item,.empty,.fin-stat,.wr-stat,.bk-stat) { background:var(--surface); border:2.5px solid var(--ink); box-shadow:0 5px 0 var(--ink) }
+#app :is(.card,.modal) .empty { background:none; border:none; box-shadow:none }
+#app .log-day:first-child { background:#FFF3C4 }
+#app .modal { border:2.5px solid var(--ink); box-shadow:0 8px 0 var(--ink); background:#FFFDF4 }
+#app .btn { border:2.5px solid var(--ink); box-shadow:0 4px 0 var(--ink); color:var(--ink); transition:transform .1s, box-shadow .1s, background .15s }
+#app .btn:hover { transform:none; box-shadow:0 4px 0 var(--ink) }
+#app .btn:active:not(:disabled) { transform:translateY(4px); box-shadow:0 0 0 var(--ink) }
+#app .btn-ghost { background:#fff }
+#app .btn-leaf { background:#3DB46D }
+#app .btn-red { background:#FF7A6E }
+#app :is(input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],textarea,select) { border:2px solid var(--ink); background:#fff }
+#app .ftabs { background:#fff; border:2.5px solid var(--ink); box-shadow:0 4px 0 var(--ink) }
+#app .ftab { color:var(--ink) }
+#app .ftab.active { background:var(--sun) }
+#app .chk { border:2.5px solid var(--ink); background:#fff }
+#app .chk.on { background:var(--sun) }
+
+/* every page title gets a companion */
+.sec-head { position:relative; padding-right:96px; min-height:76px }
+.sec-head::after { content:''; position:absolute; right:4px; bottom:-16px; width:78px; height:98px; background:url(/art/flower.svg) bottom/contain no-repeat; pointer-events:none }
+#app .empty .ee { font-size:0; height:104px; background:url(/art/sun.svg) center/contain no-repeat }
+@media(max-width:600px) { .sec-head { padding-right:72px; min-height:64px } .sec-head::after { width:60px; height:76px } }
+#app .login-form .field input { border:none; box-shadow:none }
+#app :is(.login-form .field,.google-btn,.backlog-toggle) { border:2.5px solid var(--ink); background:#fff }
+#app .backlog-toggle { color:var(--ink) }
+#app .backlog-toggle.on { background:var(--sun) }
+#app .submit-btn { border:2.5px solid var(--ink); box-shadow:0 4px 0 var(--ink) }
+#app .google-btn { box-shadow:0 4px 0 var(--ink) }
+#app :is(.submit-btn,.google-btn):active:not(:disabled) { transform:translateY(4px); box-shadow:0 0 0 var(--ink) }
+@media(max-width:600px) { .sec-head { padding-right:0; min-height:0 } .sec-head::after { display:none } }

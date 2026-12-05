@@ -25,5 +25,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
   <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
 </dict></plist>
 PLIST
+mkdir -p "$app/Contents/Resources"
+cp "$here/../../public/art/"*.svg "$app/Contents/Resources/"
 codesign --force --sign - "$app"
 echo "$app"

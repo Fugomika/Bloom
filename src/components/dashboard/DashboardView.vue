@@ -5,6 +5,7 @@ import { streak, today, localDate, thisYM, fmtIDR } from '../../utils/date.js'
 import { MONTHS, DAYS, WARDROBE_CATEGORIES } from '../../utils/constants.js'
 import { go } from '../../composables/useNavigation.js'
 import { confetti } from '../../composables/useConfetti.js'
+import ApkButton from '../ui/ApkButton.vue'
 import AppIcon from '../ui/AppIcon.vue'
 import OutfitCollage from '../wardrobe/OutfitCollage.vue'
 import BookCover from '../books/BookCover.vue'
@@ -94,6 +95,15 @@ function qHabit(id) {
         </label>
       </div>
       <p v-else class="today-empty">Nothing planned for today. Add a task to start the list.</p>
+    </div>
+
+    <div class="card promo">
+      <img src="/art/bee.svg" alt="" />
+      <div>
+        <h3>Task kamu di home screen HP</h3>
+        <p>Pasang widget Android, lalu centang langsung dari sana.</p>
+      </div>
+      <ApkButton />
     </div>
 
     <dl class="strip card">
@@ -225,7 +235,12 @@ function qHabit(id) {
 .greeting { font-family:var(--display); font-weight:800; font-size:clamp(34px,5vw,58px); letter-spacing:-.035em; line-height:1 }
 .greeting-sub { font-size:15px; font-weight:600; color:var(--muted); margin-top:10px }
 .sec-head { margin-bottom:28px }
-.today { margin-bottom:14px }
+.today { margin-bottom:18px }
+.promo { display:flex; align-items:center; gap:16px; margin-bottom:18px; flex-wrap:wrap }
+.promo img { width:70px }
+.promo > div { flex:1; min-width:200px }
+.promo h3 { font-family:var(--display); font-weight:800; font-size:19px }
+.promo p { font-size:13px; font-weight:600; color:var(--muted) }
 .strip { display:grid; grid-template-columns:repeat(4,1fr); padding:14px 4px; margin-bottom:14px }
 .strip > div { display:flex; flex-direction:column-reverse; padding:0 20px; border-left:1px solid var(--border) }
 .strip > div:first-child { border-left:none }
