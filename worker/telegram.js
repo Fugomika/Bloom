@@ -265,6 +265,9 @@ async function handleEntry(env, msg, link) {
 async function handleUpdate(env, update) {
   const msg = update.message
   if (!msg?.from || msg.from.is_bot) return
+  // An album arrives as one update per photo with the caption on just one of them; read that one
+  // so a single meal is not logged several times
+  if (msg.media_group_id && !msg.caption) return
   const text = (msg.text || '').trim()
   try {
     const start = text.match(/^\/start(?:@\w+)?(?:\s+(\S+))?$/)
