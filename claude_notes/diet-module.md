@@ -78,3 +78,5 @@ Di sisi klien, query `meals` dan `body_logs` di `load()` sengaja tidak difilter 
 
 - Durasi dan jarak di Workout, serta target mingguan (jalan 7×, beban 3×).
 - Sinkronisasi realtime: kalau dia menambah entri, baru terlihat setelah halaman dimuat ulang.
+
+Catat dari Telegram (bot + keuangan): lihat `telegram-bot.md`.
