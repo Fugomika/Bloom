@@ -58,8 +58,9 @@ Signed URL hanya diminta untuk entri pada hari yang sedang dibuka, bukan seluruh
 
 ### Akses berdua
 
-Tabel `partners (user_id, partner_id, partner_name)`: baris ini artinya `user_id` boleh membaca dan menulis data diet milik `partner_id`. Pasangan dua arah berarti dua baris.
+Tabel `partners (user_id, partner_id, my_name, partner_name)`: baris ini artinya `user_id` boleh membaca dan menulis data diet milik `partner_id`. Pasangan dua arah berarti dua baris.
 
+- `my_name` dan `partner_name` adalah label tombol di Diet (sekarang Rush dan Eve). Setiap baris menyimpan kedua nama, jadi tidak perlu membaca baris milik pasangan.
 - Tabel ini **tidak punya policy INSERT/UPDATE**. Baris hanya bisa dibuat dari SQL Editor, jadi tidak ada cara memasangkan diri dengan akun orang lain lewat app.
 - Fungsi `is_partner(owner)` dipakai di policy `meals` dan `body_logs`: `auth.uid() = user_id OR is_partner(user_id)`.
 - `settings` hanya dapat policy SELECT untuk pasangan, supaya target dia bisa ditampilkan. Target hanya bisa diubah pemiliknya.

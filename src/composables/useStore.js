@@ -75,6 +75,7 @@ export async function load() {
     DB.partner = {
       id: p.partner_id,
       name: p.partner_name || 'Pasangan',
+      myName: p.my_name || 'Aku',
       calorieGoal: ps?.calorie_goal || 2000,
       dietTargets: { ...DEFAULT_DIET_TARGETS, ...(ps?.diet_targets || {}) },
     }

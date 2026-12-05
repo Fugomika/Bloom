@@ -63,6 +63,7 @@ CREATE TABLE body_logs (
 CREATE TABLE partners (
   user_id      UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   partner_id   UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  my_name      TEXT,
   partner_name TEXT DEFAULT 'Pasangan'
 );
 

@@ -310,7 +310,7 @@ function saveTargets() {
         <button class="ftab" :class="{ active: tab === 'body' }" @click="tab = 'body'">⚖️ Badan</button>
       </div>
       <div v-if="DB.partner" class="ftabs">
-        <button class="ftab" :class="{ active: who === 'me' }" @click="who = 'me'">Aku</button>
+        <button class="ftab" :class="{ active: who === 'me' }" @click="who = 'me'">{{ DB.partner.myName }}</button>
         <button class="ftab" :class="{ active: who === 'partner' }" @click="who = 'partner'">{{ DB.partner.name }}</button>
       </div>
     </div>

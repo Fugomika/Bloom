@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS partners (
   partner_id   UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   partner_name TEXT DEFAULT 'Pasangan'
 );
+ALTER TABLE partners ADD COLUMN IF NOT EXISTS my_name TEXT;
 
 ALTER TABLE body_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE partners  ENABLE ROW LEVEL SECURITY;
@@ -81,12 +82,12 @@ CREATE POLICY "meal photos partner delete" ON storage.objects FOR DELETE
 -- ── Pair the two accounts (edit the emails and names, then run) ───
 -- Both people must have signed in to Bloom at least once first.
 --
--- INSERT INTO partners (user_id, partner_id, partner_name)
--- SELECT a.id, b.id, 'NAMA_DIA' FROM auth.users a, auth.users b
+-- INSERT INTO partners (user_id, partner_id, my_name, partner_name)
+-- SELECT a.id, b.id, 'NAMA_KAMU', 'NAMA_DIA' FROM auth.users a, auth.users b
 -- WHERE a.email = 'EMAIL_KAMU' AND b.email = 'EMAIL_DIA'
--- ON CONFLICT (user_id) DO UPDATE SET partner_id = EXCLUDED.partner_id, partner_name = EXCLUDED.partner_name;
+-- ON CONFLICT (user_id) DO UPDATE SET partner_id = EXCLUDED.partner_id, my_name = EXCLUDED.my_name, partner_name = EXCLUDED.partner_name;
 --
--- INSERT INTO partners (user_id, partner_id, partner_name)
--- SELECT a.id, b.id, 'NAMA_KAMU' FROM auth.users a, auth.users b
+-- INSERT INTO partners (user_id, partner_id, my_name, partner_name)
+-- SELECT a.id, b.id, 'NAMA_DIA', 'NAMA_KAMU' FROM auth.users a, auth.users b
 -- WHERE a.email = 'EMAIL_DIA' AND b.email = 'EMAIL_KAMU'
--- ON CONFLICT (user_id) DO UPDATE SET partner_id = EXCLUDED.partner_id, partner_name = EXCLUDED.partner_name;
+-- ON CONFLICT (user_id) DO UPDATE SET partner_id = EXCLUDED.partner_id, my_name = EXCLUDED.my_name, partner_name = EXCLUDED.partner_name;

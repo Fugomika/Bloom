@@ -17,6 +17,8 @@ Cara memperkirakan:
 - Kalau berat ditulis, pakai beratnya. Kalau tidak, pakai porsi umum warung atau rumahan Indonesia.
 - Masakan bersantan, berkuah gulai, atau berminyak (nasi padang, gudeg, martabak, gorengan) jauh lebih tinggi kalori dari kelihatannya. Jangan meremehkan minyak dan santan, karena itulah yang paling sering membuat perkiraan meleset.
 - Kalau tertulis "less kuah", "gak pake kuah", atau sebagian makanan tidak dihabiskan (mis. "makan 9/20"), sesuaikan angkanya.
+- Angka dengan "rb" atau "k" (mis. "tempe 5rb") adalah harga beli, bukan jumlah. Pecahan setelah item ("5rb/2", "telor setengah") artinya hanya separuhnya yang dimakan, bukan setengah matang.
+- Nama restoran atau merek (mis. Gekikara Ramen, Seindonesia Jumbo, Mixue) berarti porsi restoran itu, bukan versi instan atau rumahan.
 - Kalau foto dan teks berbeda, teks yang ditulis orangnya lebih bisa dipercaya untuk jumlah, foto untuk ukuran porsi.
 
 Isi "note" dengan satu sampai dua kalimat bahasa Indonesia yang santai: rincian singkat asumsi porsimu (mis. "Nasi ~150 g (1,5 porsi), 2 telur bulat balado, tempe orek. Kuah dianggap sedikit."). Jangan memberi nasihat diet. Isi "confidence" dengan "low" kalau deskripsi terlalu samar atau porsinya sulit ditebak.`
