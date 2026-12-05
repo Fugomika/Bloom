@@ -1,19 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --sun:#FBBF24; --sun-lt:#FEF3C7; --sun-dk:#D97706;
-  --gold:#F59E0B;
-  --leaf:#22C55E; --leaf-lt:#DCFCE7; --leaf-dk:#15803D;
-  --coral:#F97316; --coral-lt:#FFEDD5;
-  --red:#EF4444; --red-lt:#FEE2E2;
-  --purple:#8B5CF6; --purple-lt:#EDE9FE;
-  --bg:#FFFBEB; --surface:#fff;
-  --sidebar:#1A0E00; --sidebar-hover:rgba(251,191,36,.08); --sidebar-active:#3D2400;
-  --text:#1C1000; --muted:#78716C; --border:rgba(0,0,0,.07);
-  --r:20px; --r-sm:12px; --r-xs:8px;
-  --sh:0 2px 12px rgba(0,0,0,.07);
-  --sh-md:0 6px 24px rgba(0,0,0,.1);
-  --sh-lg:0 12px 44px rgba(0,0,0,.14);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --sun:#FFC21F; --sun-lt:#FFF1C7; --sun-dk:#B26B00;
+  --gold:#F5AE00;
+  --leaf:#2F9E62; --leaf-lt:#DDF3E5; --leaf-dk:#1F6B45;
+  --coral:#F27438; --coral-lt:#FFE8DB;
+  --red:#E5484D; --red-lt:#FDE6E7;
+  --purple:#7C66DC; --purple-lt:#ECE8FC;
+  --bg:#F1F5EF; --surface:rgba(255,255,255,.9);
+  --sidebar:#14241D; --sidebar-hover:rgba(255,255,255,.07); --sidebar-active:var(--sun);
+  --text:#14241D; --muted:#4E5D55; --border:rgba(20,36,29,.09);
+  --r:22px; --r-sm:14px; --r-xs:9px;
+  --sh:0 1px 2px rgba(20,36,29,.06),0 8px 24px -14px rgba(20,36,29,.22);
+  --sh-md:0 14px 34px -16px rgba(20,36,29,.3);
+  --sh-lg:0 24px 60px -20px rgba(20,36,29,.35);
 }
 
 *,*::before,*::after { margin:0; padding:0; box-sizing:border-box }
@@ -25,30 +27,30 @@ button, a, .chk, [role=button] { touch-action:manipulation }
 ::-webkit-scrollbar-thumb { background:rgba(0,0,0,.12); border-radius:3px }
 /* height:100vh is a static fallback; 100dvh tracks iOS Safari's collapsing
    address bar / keyboard so layout doesn't jump while scrolling or typing */
-body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); height:100vh; height:100dvh; overflow:hidden }
+body { font-family:var(--body); background:#DCEFF8; color:var(--text); height:100vh; height:100dvh; overflow:hidden }
 /* #app is the flex row container that replaces body's original flex role */
 #app { display:flex; height:100vh; height:100dvh; overflow:hidden; width:100% }
 
 /* ── MAIN ── */
 /* overflow-x:hidden guards against any wide child shifting the page sideways */
 .main { flex:1; overflow-y:auto; overflow-x:hidden; height:100vh; height:100dvh }
-.section { display:none; padding:28px 32px; min-height:100%; animation:fadeUp .28s ease }
+.section { display:none; padding:34px 36px 56px; min-height:100%; width:100%; max-width:1160px; margin:0 auto }
 .section.active { display:block }
 .sec-head { margin-bottom:24px }
-.sec-head h1 { font-family:'Fredoka One',cursive; font-size:32px; line-height:1.1 }
+.sec-head h1 { font-family:var(--display); font-weight:800; font-size:40px; line-height:1.05; letter-spacing:-.025em }
 .sec-head p { color:var(--muted); font-size:14px; font-weight:700; margin-top:3px }
 
 /* ── CARDS ── */
-.card { background:var(--surface); border-radius:var(--r); padding:22px; box-shadow:var(--sh) }
-.widget-title { font-family:'Fredoka One',cursive; font-size:17px; margin-bottom:14px; display:flex; align-items:center; gap:7px }
+.card { background:var(--surface); border:1px solid rgba(255,255,255,.75); border-radius:var(--r); padding:22px; box-shadow:var(--sh) }
+.widget-title { font-family:var(--display); font-weight:700; font-size:17px; margin-bottom:14px; display:flex; align-items:center; gap:7px }
 
 /* ── FORMS ── */
 .fg { display:flex; flex-direction:column; gap:5px; flex:1; min-width:120px }
-.fg label { font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.07em; color:var(--muted) }
+.fg label { font-size:12px; font-weight:700;   color:var(--muted) }
 .form-row { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap }
-input[type=text],input[type=date],input[type=number],textarea,select {
-  font-family:'Nunito',sans-serif; font-size:14px; font-weight:700; padding:9px 12px;
-  border:2px solid rgba(0,0,0,.09); border-radius:var(--r-sm); background:#FAFAF5;
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],textarea,select {
+  font-family:var(--body); font-size:14px; font-weight:700; padding:9px 12px;
+  border:1.5px solid rgba(20,36,29,.13); border-radius:var(--r-sm); background:#fff;
   color:var(--text); outline:none; transition:border-color .18s,box-shadow .18s; width:100%
 }
 input:focus,textarea:focus,select:focus {
@@ -56,15 +58,16 @@ input:focus,textarea:focus,select:focus {
 }
 
 /* ── BUTTONS ── */
-.btn { font-family:'Nunito',sans-serif; font-weight:900; font-size:14px; padding:9px 18px; border:none; border-radius:var(--r-sm); cursor:pointer; transition:all .18s; display:inline-flex; align-items:center; gap:6px; white-space:nowrap }
+.btn { font-family:var(--body); font-weight:900; font-size:14px; padding:9px 18px; border:none; border-radius:var(--r-sm); cursor:pointer; transition:all .18s; display:inline-flex; align-items:center; gap:6px; white-space:nowrap }
 .btn-sun  { background:var(--sun); color:#1A0E00 }
 .btn-sun:hover  { background:var(--gold); box-shadow:0 4px 14px rgba(251,191,36,.4) }
 .btn-leaf { background:var(--leaf); color:#fff }
 .btn-leaf:hover { background:var(--leaf-dk); box-shadow:0 4px 14px rgba(34,197,94,.35) }
 .btn-red  { background:var(--red); color:#fff }
 .btn-red:hover  { background:#DC2626 }
-.btn-ghost { background:rgba(0,0,0,.05); color:var(--muted) }
-.btn-ghost:hover { background:rgba(0,0,0,.09); color:var(--text) }
+.btn-ghost { background:rgba(255,255,255,.72); color:var(--text); box-shadow:inset 0 0 0 1px var(--border) }
+.btn-ghost:hover { background:#fff }
+.btn:disabled { opacity:.6; cursor:default }
 /* a primary CTA that fills its width on mobile for easy thumb reach */
 @media(max-width:600px) { .btn-block { width:100%; justify-content:center; padding:13px 18px; font-size:15px } }
 /* :hover sticks after a tap on touch devices — gate movement-based hover
@@ -76,43 +79,51 @@ input:focus,textarea:focus,select:focus {
 }
 
 /* ── FILTER TABS ── */
-.ftabs { display:flex; gap:3px; background:rgba(0,0,0,.05); border-radius:11px; padding:4px; width:fit-content; max-width:100%; margin-bottom:15px }
-.ftab { padding:6px 15px; border-radius:8px; font-size:12px; font-weight:900; border:none; background:transparent; color:var(--muted); cursor:pointer; font-family:'Nunito',sans-serif; transition:all .18s; white-space:nowrap }
-.ftab.active { background:#fff; color:var(--text); box-shadow:var(--sh) }
+.ftabs { display:flex; gap:3px; background:rgba(255,255,255,.62); border-radius:13px; padding:4px; width:fit-content; max-width:100%; margin-bottom:15px }
+.ftab { padding:6px 15px; border-radius:8px; font-size:12px; font-weight:900; border:none; background:transparent; color:var(--muted); cursor:pointer; font-family:var(--body); transition:all .18s; white-space:nowrap }
+.ftab.active { background:var(--sidebar); color:#fff }
 
 /* ── BADGE ── */
-.badge { font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.04em; padding:3px 8px; border-radius:20px; white-space:nowrap }
+.badge { font-size:10px; font-weight:900;   padding:3px 8px; border-radius:20px; white-space:nowrap }
 .b-high   { background:#FEE2E2; color:#DC2626 }
 .b-medium { background:#FEF3C7; color:#B45309 }
 .b-low    { background:#DCFCE7; color:#15803D }
 
 /* ── MODALS ── */
-.overlay { position:fixed; inset:0; background:rgba(26,14,0,.45); backdrop-filter:blur(5px); z-index:200; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .22s }
+.overlay { position:fixed; inset:0; background:rgba(12,24,20,.45); backdrop-filter:blur(5px); z-index:200; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .22s }
 .overlay.open { opacity:1; pointer-events:all }
 .modal { background:#fff; border-radius:var(--r); width:92%; max-width:540px; max-height:90vh; max-height:90dvh; overflow-y:auto; padding:26px; transform:scale(.94) translateY(12px); transition:transform .22s; box-shadow:0 24px 70px rgba(0,0,0,.2) }
 .overlay.open .modal { transform:scale(1) translateY(0) }
-.modal-head { font-family:'Fredoka One',cursive; font-size:21px; margin-bottom:15px }
+.modal-head { font-family:var(--display); font-weight:700; font-size:21px; margin-bottom:15px }
 .modal textarea { min-height:160px; resize:vertical }
 .modal-foot { display:flex; justify-content:flex-end; gap:10px; margin-top:14px }
 
 /* ── EMPTY STATE ── */
 .empty { text-align:center; padding:48px 20px; color:var(--muted) }
 .empty .ee { font-size:48px; display:block; margin-bottom:9px }
-.empty h3 { font-family:'Fredoka One',cursive; font-size:20px; color:var(--text); margin-bottom:4px }
+.empty h3 { font-family:var(--display); font-weight:700; font-size:20px; color:var(--text); margin-bottom:4px }
 .empty p { font-size:13px; font-weight:700 }
+
+/* empty states get their own surface so the scenery never sits behind their text */
+.empty { background:var(--surface); border-radius:var(--r) }
+.card .empty, .modal .empty { background:none }
+.fin-stat, .wr-stat, .bk-stat { background:var(--surface); border:1px solid rgba(255,255,255,.75); box-shadow:var(--sh) }
 
 /* ── CONFETTI ── */
 .conf { position:fixed; pointer-events:none; z-index:9999; border-radius:2px; animation:cfall 1s ease-out forwards }
 
 /* ── BOTTOM NAV ── */
-.bnav { display:none; position:fixed; bottom:0; left:0; right:0; background:var(--sidebar); border-top:1px solid rgba(255,255,255,.06); z-index:100; padding-bottom:env(safe-area-inset-bottom,0) }
+.bnav { display:none; position:fixed; bottom:calc(8px + env(safe-area-inset-bottom,0)); left:10px; right:10px; background:var(--sidebar); border-radius:22px; box-shadow:var(--sh-lg); z-index:100 }
 .bnav-inner { display:flex }
-.bnav-btn { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:7px 4px 8px; border:none; background:none; cursor:pointer; color:rgba(255,255,255,.4); font-family:'Nunito',sans-serif; font-size:9.5px; font-weight:800; letter-spacing:.02em; transition:color .18s }
+.bnav-btn { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:7px 4px 8px; border:none; background:none; cursor:pointer; color:rgba(255,255,255,.4); font-family:var(--body); font-size:9.5px; font-weight:800; letter-spacing:.02em; transition:color .18s }
 .bnav-btn.active { color:var(--sun) }
 /* the icon sits in a pill that fills with a sun tint on the active tab */
 .bnav-btn .bi { font-size:19px; line-height:0; display:flex; align-items:center; justify-content:center; width:46px; height:30px; border-radius:16px; transition:background .18s }
-.bnav-btn.active .bi { background:rgba(251,191,36,.15) }
+.bnav-btn.active .bi { background:var(--sun); color:var(--sidebar) }
 .bnav-btn:active .bi { background:rgba(255,255,255,.08) }
+
+:focus-visible { outline:3px solid #1F6B45; outline-offset:2px }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important } }
 
 /* ── ANIMATIONS ── */
 @keyframes fadeUp  { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
@@ -128,13 +139,13 @@ input:focus,textarea:focus,select:focus {
 @media(max-width:600px) {
   .bnav { display:block }
   /* clear the fixed top bar (54px + notch) and the fixed bottom nav */
-  .main { padding-top:calc(54px + env(safe-area-inset-top,0)); padding-bottom:calc(68px + env(safe-area-inset-bottom,0)) }
+  .main { padding-top:calc(54px + env(safe-area-inset-top,0)); padding-bottom:calc(80px + env(safe-area-inset-bottom,0)) }
   .section { padding:16px 15px 22px }
   .sec-head { margin-bottom:18px }
   .stats-row { grid-template-columns:1fr 1fr; gap:9px }
   .dash-grid { grid-template-columns:1fr; gap:12px }
   .form-row { flex-direction:column }
-  .sec-head h1 { font-size:25px }
+  .sec-head h1 { font-size:30px }
   /* filter tabs scroll horizontally instead of overflowing the viewport */
   .ftabs { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none }
   .ftabs::-webkit-scrollbar { display:none }

@@ -42,12 +42,12 @@ const showSettings = ref(false)
   padding: 0 16px;
   padding-top: env(safe-area-inset-top, 0);
   box-sizing: content-box;
-  background: var(--sidebar);
-  border-bottom: 1px solid rgba(255,255,255,.06);
+  background: rgba(20,36,29,.95);
+  border-radius: 0 0 20px 20px;
 }
 .tb-brand { display: flex; align-items: center; gap: 9px; min-width: 0 }
 .tb-title {
-  font-family: 'Fredoka One', cursive;
+  font-family:var(--display); font-weight:700;
   font-size: 19px;
   color: #fff;
   white-space: nowrap;

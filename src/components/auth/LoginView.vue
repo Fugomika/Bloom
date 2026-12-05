@@ -56,7 +56,7 @@ async function google() {
       <div class="brand">
         <div class="brand-logo"><BloomLogo :size="60" /></div>
         <h1 class="brand-name">Bloom</h1>
-        <p class="brand-sub">{{ isSignUp ? 'make a little space of your own' : 'welcome back, sunshine' }}</p>
+        <p class="brand-sub">{{ isSignUp ? 'make a little space of your own' : 'Sign in to see your day' }}</p>
       </div>
 
       <form @submit.prevent="submit" class="login-form">
@@ -106,7 +106,7 @@ async function google() {
       <div class="toggle-row">
         <span>{{ isSignUp ? 'Already have an account?' : "Don't have one yet?" }}</span>
         <button class="toggle-btn" @click="toggle">
-          {{ isSignUp ? 'Sign in →' : 'Create one →' }}
+          {{ isSignUp ? 'Sign in' : 'Create an account' }}
         </button>
       </div>
     </div>
@@ -118,7 +118,7 @@ async function google() {
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
-  background: linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 45%, #FFF7ED 100%);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -128,34 +128,16 @@ async function google() {
   box-sizing: border-box;
 }
 
-/* Soft ambient blobs */
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  pointer-events: none;
-  animation: drift 9s ease-in-out infinite;
-}
-.b1 { width: 340px; height: 340px; top: -80px; left: -100px; background: rgba(251, 191, 36, .35) }
-.b2 { width: 280px; height: 280px; bottom: -60px; right: -70px; background: rgba(249, 115, 22, .22); animation-delay: 2s }
-.b3 { width: 220px; height: 220px; top: 55%; left: 6%; background: rgba(132, 204, 22, .18); animation-delay: 4s }
-
-@keyframes drift {
-  0%, 100% { transform: translate(0, 0) }
-  50%      { transform: translate(18px, -22px) }
-}
-@media (prefers-reduced-motion: reduce) {
-  .blob, .brand-logo, .login-card { animation: none }
-}
+@media (prefers-reduced-motion: reduce) { .login-card { animation: none } }
 
 /* Card */
 .login-card {
-  background: #fff;
+  background: rgba(255,255,255,.92);
   border-radius: 28px;
   padding: 40px 36px 32px;
   width: 100%;
   max-width: 400px;
-  box-shadow: 0 20px 60px rgba(251, 191, 36, 0.18), 0 4px 20px rgba(0,0,0,0.08);
+  box-shadow: var(--sh-lg);
   position: relative;
   z-index: 1;
   animation: cardIn .5s cubic-bezier(.34,1.56,.64,1) both;
@@ -171,23 +153,18 @@ async function google() {
   display: flex;
   justify-content: center;
   margin-bottom: 8px;
-  animation: logoFloat 3s ease-in-out infinite;
-}
-@keyframes logoFloat {
-  0%, 100% { transform: translateY(0) }
-  50%       { transform: translateY(-8px) }
 }
 .brand-name {
-  font-family: 'Fredoka One', cursive;
+  font-family:var(--display); font-weight:700;
   font-size: 38px;
-  color: #92400E;
+  color: var(--text);
   margin: 0 0 6px;
   line-height: 1;
 }
 .brand-sub {
   font-size: 13.5px;
   font-weight: 700;
-  color: #A16207;
+  color: var(--muted);
   margin: 0;
   opacity: .75;
 }
@@ -198,8 +175,8 @@ async function google() {
 .field {
   display: flex;
   align-items: center;
-  background: #FFFBEB;
-  border: 2px solid #FDE68A;
+  background: #fff;
+  border: 2px solid rgba(20,36,29,.13);
   border-radius: 14px;
   padding: 0 14px;
   transition: border-color .18s, box-shadow .18s;
@@ -216,13 +193,13 @@ async function google() {
   background: transparent;
   padding: 13px;
   padding-left: 10px;
-  font-family: 'Nunito', sans-serif;
+  font-family:var(--body);
   font-size: 14px;
   font-weight: 700;
-  color: #1A0E00;
+  color: var(--text);
   outline: none;
 }
-.field input::placeholder { color: #D97706; opacity: .55; font-weight: 600 }
+.field input::placeholder { color: var(--muted); opacity: .75; font-weight: 600 }
 
 /* Messages */
 .msg-error {
@@ -250,9 +227,9 @@ async function google() {
   padding: 14px;
   border: none;
   border-radius: 14px;
-  background: linear-gradient(135deg, #FBBF24, #F59E0B);
-  color: #1A0E00;
-  font-family: 'Fredoka One', cursive;
+  background: var(--sun);
+  color: var(--text);
+  font-family:var(--display); font-weight:700;
   font-size: 17px;
   cursor: pointer;
   transition: transform .18s, box-shadow .18s, opacity .18s;
@@ -275,7 +252,7 @@ async function google() {
   height: 20px;
   border-radius: 50%;
   border: 3px solid rgba(26,14,0,.25);
-  border-top-color: #1A0E00;
+  border-top-color: var(--text);
   animation: spinRing .7s linear infinite;
 }
 @keyframes spinRing { to { transform: rotate(360deg) } }
@@ -286,18 +263,17 @@ async function google() {
   align-items: center;
   gap: 10px;
   margin-bottom: 14px;
-  color: #A16207;
+  color: var(--muted);
   font-size: 11px;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .08em;
+  
   opacity: .6;
 }
 .divider::before, .divider::after {
   content: '';
   flex: 1;
   height: 1.5px;
-  background: #FDE68A;
+  background: rgba(20,36,29,.13);
 }
 
 /* Google */
@@ -309,13 +285,13 @@ async function google() {
   gap: 9px;
   padding: 12px;
   border-radius: 14px;
-  border: 2px solid #FDE68A;
+  border: 2px solid rgba(20,36,29,.13);
   background: #fff;
   cursor: pointer;
-  font-family: 'Nunito', sans-serif;
+  font-family:var(--body);
   font-size: 14px;
   font-weight: 800;
-  color: #1A0E00;
+  color: var(--text);
   transition: border-color .18s, box-shadow .18s, transform .18s;
   margin-bottom: 20px;
 }
@@ -330,7 +306,7 @@ async function google() {
   text-align: center;
   font-size: 12.5px;
   font-weight: 700;
-  color: #A16207;
+  color: var(--muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -340,7 +316,7 @@ async function google() {
 .toggle-btn {
   border: none;
   background: none;
-  font-family: 'Nunito', sans-serif;
+  font-family:var(--body);
   font-weight: 900;
   font-size: 12.5px;
   color: #D97706;
@@ -349,7 +325,7 @@ async function google() {
   text-decoration: underline;
   transition: color .15s;
 }
-.toggle-btn:hover { color: #92400E }
+.toggle-btn:hover { color: var(--text) }
 
 @media (max-width: 440px) {
   .login-card { padding: 32px 22px 26px; border-radius: 22px }

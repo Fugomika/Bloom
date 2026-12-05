@@ -193,6 +193,21 @@ final class Store: ObservableObject {
     }
 }
 
+enum Palette {
+    static let ink = Color(red: 0.078, green: 0.141, blue: 0.114)
+    static let petal = Color(red: 1.0, green: 0.76, blue: 0.12)
+    static var sky: LinearGradient {
+        let hour = Calendar.current.component(.hour, from: Date())
+        let (top, bottom): (Color, Color) = switch hour {
+        case 5..<11: (Color(red: 0.66, green: 0.85, blue: 0.96), Color(red: 1.0, green: 0.92, blue: 0.77))
+        case 11..<15: (Color(red: 0.58, green: 0.80, blue: 0.96), Color(red: 0.93, green: 0.97, blue: 0.93))
+        case 15..<18: (Color(red: 0.73, green: 0.74, blue: 0.92), Color(red: 1.0, green: 0.83, blue: 0.63))
+        default: (Color(red: 0.58, green: 0.64, blue: 0.85), Color(red: 0.86, green: 0.85, blue: 0.94))
+        }
+        return LinearGradient(colors: [top, bottom], startPoint: .top, endPoint: .bottom)
+    }
+}
+
 struct LoginForm: View {
     @ObservedObject var store: Store
     @State private var email = ""
@@ -228,7 +243,7 @@ struct TaskList: View {
                     Task { if await !store.add(title) { draft = title } }
                 }
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 6) {
+                LazyVStack(alignment: .leading, spacing: 7) {
                     ForEach(store.groups, id: \.day) { group in
                         HStack {
                             Text(dayLabel(group.day)).font(.headline)
@@ -240,7 +255,7 @@ struct TaskList: View {
                             Button { Task { await store.toggle(task) } } label: {
                                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                                     Image(systemName: task.done == true ? "checkmark.square.fill" : "square")
-                                        .foregroundStyle(task.done == true ? Color.orange : Color.secondary)
+                                        .foregroundStyle(task.done == true ? Palette.petal : Color.secondary)
                                     Text(task.title)
                                         .strikethrough(task.done == true)
                                         .foregroundStyle(task.done == true ? .secondary : .primary)
@@ -252,7 +267,9 @@ struct TaskList: View {
                         }
                     }
                 }
+                .padding(12)
             }
+            .background(.white.opacity(0.88), in: RoundedRectangle(cornerRadius: 14))
         }
     }
 }
@@ -287,6 +304,10 @@ struct Panel: View {
             }
         }
         .padding(14)
+        .foregroundStyle(Palette.ink)
+        .tint(Palette.petal)
+        .background(Palette.sky)
+        .environment(\.colorScheme, .light)
     }
 }
 
@@ -307,12 +328,13 @@ final class DesktopWindow {
                              backing: .buffered, defer: false)
             p.titleVisibility = .hidden
             p.titlebarAppearsTransparent = true
+            p.appearance = NSAppearance(named: .aqua)
             p.isMovableByWindowBackground = true
             p.hidesOnDeactivate = false
             // Just above the desktop icons, below every normal window: behaves like a widget
             p.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
             p.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
-            let host = NSHostingView(rootView: Panel(store: store, desktop: self, isDesktop: true).background(.regularMaterial))
+            let host = NSHostingView(rootView: Panel(store: store, desktop: self, isDesktop: true).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top).background(Palette.sky))
             host.sizingOptions = []
             p.contentView = host
             if let screen = NSScreen.main?.visibleFrame {

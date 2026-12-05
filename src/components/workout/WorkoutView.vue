@@ -105,7 +105,7 @@ function wktDate(w) { const d = new Date(w.at); return `${MONTHS[d.getMonth()]} 
           <label>Workout Name</label>
           <input type="text" v-model="wktName" placeholder="e.g. Morning Run, Full Body Strength, Yoga…"/>
         </div>
-        <div style="font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:8px">Exercises</div>
+        <div style="font-size:10px;font-weight:900; color:var(--muted);margin-bottom:8px">Exercises</div>
         <div v-for="row in exRows" :key="row.id" class="wex-row">
           <div class="wex-top">
             <input type="text" v-model="row.name" placeholder="Exercise (e.g. Push-ups, 5km Run…)" class="wex-name"/>
@@ -128,7 +128,7 @@ function wktDate(w) { const d = new Date(w.at); return `${MONTHS[d.getMonth()]} 
 </template>
 
 <style scoped>
-.section-lbl { font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:10px }
+.section-lbl { font-size:11px; font-weight:900;   color:var(--muted); margin-bottom:10px }
 .wkt-top { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px }
 .wkt-card { background:var(--surface); border-radius:var(--r); padding:18px; box-shadow:var(--sh); margin-bottom:11px; border:2px solid var(--border); animation:fadeUp .22s ease; transition:all .18s }
 .wkt-card:hover { border-color:rgba(239,68,68,.2) }
@@ -137,7 +137,7 @@ function wktDate(w) { const d = new Date(w.at); return `${MONTHS[d.getMonth()]} 
 }
 .wkt-head { display:flex; align-items:center; gap:11px; margin-bottom:12px }
 .wkt-icon { width:40px; height:40px; border-radius:11px; background:linear-gradient(135deg,#EF4444,#DC2626); display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0 }
-.wkt-name { font-family:'Fredoka One',cursive; font-size:16px }
+.wkt-name { font-family:var(--display); font-weight:700; font-size:16px }
 .wkt-meta { font-size:11px; font-weight:800; color:var(--muted) }
 .wkt-actions { margin-left:auto }
 .wkt-del { border:none; background:none; cursor:pointer; color:#D1D5DB; padding:5px; border-radius:6px; transition:all .15s; display:flex; align-items:center }
@@ -155,7 +155,7 @@ function wktDate(w) { const d = new Date(w.at); return `${MONTHS[d.getMonth()]} 
 .wex-bot input { padding:6px 9px; font-size:12px; text-align:center }
 .wex-del { border:none; background:rgba(239,68,68,.1); cursor:pointer; font-size:13px; color:#DC2626; padding:6px 8px; border-radius:7px; flex-shrink:0; transition:background .15s }
 .wex-del:hover { background:rgba(239,68,68,.2) }
-.add-ex-btn { width:100%; padding:9px; border:2px dashed rgba(0,0,0,.12); border-radius:var(--r-xs); background:none; cursor:pointer; font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; color:var(--muted); transition:all .18s; margin-bottom:10px }
+.add-ex-btn { width:100%; padding:9px; border:2px dashed rgba(0,0,0,.12); border-radius:var(--r-xs); background:none; cursor:pointer; font-family:var(--body); font-weight:800; font-size:13px; color:var(--muted); transition:all .18s; margin-bottom:10px }
 .add-ex-btn:hover { border-color:var(--red); color:var(--red); background:var(--red-lt) }
 /* 16px keeps iOS from auto-zooming these fields on focus (any touch device) */
 @media (pointer: coarse) {

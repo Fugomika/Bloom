@@ -338,12 +338,12 @@ const EMPTY_MSG = {
 @media (hover:hover) and (pointer:fine) {
   .fin-stat:hover { transform:translateY(-4px); box-shadow:var(--sh-md) }
 }
-.fin-stat.fs-pos, .fin-stat.fs-income { background:linear-gradient(135deg,#22C55E,#15803D) }
-.fin-stat.fs-neg { background:linear-gradient(135deg,#EF4444,#DC2626) }
-.fin-stat.fs-expense { background:linear-gradient(135deg,#F97316,#DC2626) }
+.fin-stat.fs-pos, .fin-stat.fs-income { color:#1F6B45 }
+.fin-stat.fs-neg { color:#C93338 }
+.fin-stat.fs-expense { color:#C4501B }
 .fs-ee { display:flex; margin-bottom:7px }
-.fs-n  { font-family:'Fredoka One',cursive; font-size:22px; line-height:1; display:block; word-break:break-word }
-.fs-l  { font-size:10px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; opacity:.85; margin-top:4px }
+.fs-n  { font-family:var(--display); font-weight:700; font-size:22px; line-height:1; display:block; word-break:break-word }
+.fs-l  { font-size:10px; font-weight:900;   opacity:.85; margin-top:4px }
 
 .fs-pos-text { color:var(--leaf-dk); font-weight:900 }
 .fs-neg-text { color:#DC2626; font-weight:900 }
@@ -361,7 +361,7 @@ const EMPTY_MSG = {
 /* ── Transaction list ────────────────────────────────────────── */
 .fin-list { display:flex; flex-direction:column; gap:18px }
 .fin-day-group { display:flex; flex-direction:column; gap:8px }
-.fin-day-head { display:flex; align-items:center; justify-content:space-between; font-family:'Fredoka One',cursive; font-size:13px; color:var(--muted); padding:0 2px }
+.fin-day-head { display:flex; align-items:center; justify-content:space-between; font-family:var(--display); font-weight:700; font-size:13px; color:var(--muted); padding:0 2px }
 
 .fin-item {
   display:flex; align-items:center; gap:12px;
@@ -376,7 +376,7 @@ const EMPTY_MSG = {
 .fin-body { flex:1; min-width:0 }
 .fin-cat  { font-weight:800; font-size:13px }
 .fin-note { font-size:11px; font-weight:700; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.fin-amount { font-family:'Fredoka One',cursive; font-size:14px; flex-shrink:0 }
+.fin-amount { font-family:var(--display); font-weight:700; font-size:14px; flex-shrink:0 }
 
 .fin-del {
   width:26px; height:26px; border:none; background:transparent; border-radius:7px;
@@ -389,12 +389,12 @@ const EMPTY_MSG = {
 .fin-confirm { display:flex; align-items:center; gap:6px; flex-shrink:0; animation:fadeUp .15s ease }
 .fin-confirm-yes {
   padding:5px 10px; border-radius:7px; border:none; cursor:pointer;
-  background:#EF4444; color:#fff; font-family:'Nunito',sans-serif; font-size:11px; font-weight:900; transition:all .15s;
+  background:#EF4444; color:#fff; font-family:var(--body); font-size:11px; font-weight:900; transition:all .15s;
 }
 .fin-confirm-yes:hover { background:#DC2626 }
 .fin-confirm-no {
   padding:5px 10px; border-radius:7px; border:1.5px solid var(--border); cursor:pointer;
-  background:var(--surface); color:var(--muted); font-family:'Nunito',sans-serif; font-size:11px; font-weight:800; transition:all .15s;
+  background:var(--surface); color:var(--muted); font-family:var(--body); font-size:11px; font-weight:800; transition:all .15s;
 }
 .fin-confirm-no:hover { border-color:var(--sun); color:var(--sun-dk) }
 
@@ -411,7 +411,7 @@ const EMPTY_MSG = {
 .fin-seg {
   flex:1; padding:10px 14px; border-radius:var(--r-sm);
   border:2px solid var(--border); background:var(--surface);
-  cursor:pointer; font-family:'Nunito',sans-serif; font-size:13px; font-weight:800; color:var(--muted);
+  cursor:pointer; font-family:var(--body); font-size:13px; font-weight:800; color:var(--muted);
   transition:all .18s;
 }
 .fin-seg-income.on { border-color:var(--leaf); background:var(--leaf-lt); color:var(--leaf-dk) }
@@ -419,12 +419,12 @@ const EMPTY_MSG = {
 .fin-seg:hover { border-color:var(--sun); color:var(--sun-dk) }
 
 /* ── Modal: category grid ────────────────────────────────────── */
-.fin-cat-label { font-size:11px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:8px }
+.fin-cat-label { font-size:11px; font-weight:900;   color:var(--muted); margin-bottom:8px }
 .fin-cat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:16px }
 .fin-cat-card {
   display:flex; flex-direction:column; align-items:center; gap:4px;
   padding:10px 6px; border-radius:var(--r-sm); border:2px solid var(--border); background:var(--surface);
-  cursor:pointer; font-family:'Nunito',sans-serif; font-size:10.5px; font-weight:800; color:var(--muted);
+  cursor:pointer; font-family:var(--body); font-size:10.5px; font-weight:800; color:var(--muted);
   transition:all .18s; text-align:center;
 }
 .fin-cat-card-icon { font-size:18px }

@@ -346,25 +346,25 @@ const EMPTY_MSG = {
 /* ── Stats ── */
 .bk-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px }
 .bk-stat { border-radius:var(--r); padding:18px; color:#fff; min-width:0 }
-.bk-s1 { background:linear-gradient(135deg,#F59E0B,#D97706) }
-.bk-s2 { background:linear-gradient(135deg,#22C55E,#15803D) }
-.bk-s3 { background:linear-gradient(135deg,#3B82F6,#1D4ED8) }
-.bk-s4 { background:linear-gradient(135deg,#8B5CF6,#6D28D9) }
-.bk-n { font-family:'Fredoka One',cursive; font-size:28px; line-height:1; display:block }
+.bk-s1 { color:#9A5B00 }
+.bk-s2 { color:#1F6B45 }
+.bk-s3 { color:#1D4ED8 }
+.bk-s4 { color:#5B45BE }
+.bk-n { font-family:var(--display); font-weight:700; font-size:28px; line-height:1; display:block }
 .bk-n small { font-size:16px; opacity:.85 }
-.bk-l { font-size:10px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; opacity:.88; margin-top:5px }
+.bk-l { font-size:10px; font-weight:900;   opacity:.88; margin-top:5px }
 .bk-top-row { display:flex; gap:10px; margin-bottom:18px }
 
 /* ── Chips / search ── */
 .bk-chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px }
 .bk-chip {
   padding:6px 12px; border-radius:20px; border:2px solid var(--border); background:var(--surface);
-  font-family:'Nunito',sans-serif; font-size:12px; font-weight:800; color:var(--muted); cursor:pointer; white-space:nowrap; transition:all .15s;
+  font-family:var(--body); font-size:12px; font-weight:800; color:var(--muted); cursor:pointer; white-space:nowrap; transition:all .15s;
 }
 .bk-chip b { font-weight:900; color:var(--text); margin-left:2px }
 .bk-chip.on { border-color:var(--sun); background:var(--sun-lt); color:var(--sun-dk) }
 .bk-search {
-  width:100%; font-family:'Nunito',sans-serif; font-size:14px; font-weight:700; padding:9px 12px; margin-bottom:14px;
+  width:100%; font-family:var(--body); font-size:14px; font-weight:700; padding:9px 12px; margin-bottom:14px;
   border:2px solid rgba(0,0,0,.09); border-radius:var(--r-sm); background:#FAFAF5; color:var(--text); outline:none;
 }
 .bk-search:focus { border-color:var(--sun) }
@@ -392,14 +392,14 @@ const EMPTY_MSG = {
 .bk-act { padding:0 9px 10px }
 .bk-act-btn {
   width:100%; padding:7px 6px; border-radius:9px; border:1.5px solid var(--border); background:var(--bg);
-  font-family:'Nunito',sans-serif; font-size:11.5px; font-weight:900; color:var(--text); cursor:pointer; transition:all .15s;
+  font-family:var(--body); font-size:11.5px; font-weight:900; color:var(--text); cursor:pointer; transition:all .15s;
 }
 .bk-act-btn:hover { border-color:var(--sun) }
 .bk-act-done { background:var(--leaf-lt); border-color:var(--leaf); color:var(--leaf-dk) }
 
 /* ── Collection ── */
 .bk-lent { background:var(--sun-lt); border-radius:var(--r-sm); padding:12px 14px; margin-bottom:14px }
-.bk-lent-head { font-family:'Fredoka One',cursive; font-size:14px; margin-bottom:6px; color:var(--sun-dk) }
+.bk-lent-head { font-family:var(--display); font-weight:700; font-size:14px; margin-bottom:6px; color:var(--sun-dk) }
 .bk-lent-row { display:flex; justify-content:space-between; gap:10px; font-size:12.5px; font-weight:800; padding:5px 0; cursor:pointer }
 .bk-lent-title { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .bk-lent-who { color:var(--sun-dk); flex-shrink:0 }
@@ -423,7 +423,7 @@ const EMPTY_MSG = {
 .bk-sm { padding:7px 12px; font-size:12px }
 
 .bk-hero { display:flex; align-items:baseline; gap:6px; margin-bottom:10px }
-.bk-hero-n { font-family:'Fredoka One',cursive; font-size:44px; line-height:1; color:var(--text) }
+.bk-hero-n { font-family:var(--display); font-weight:700; font-size:44px; line-height:1; color:var(--text) }
 .bk-hero-of { font-size:14px; font-weight:800; color:var(--muted) }
 .bk-goal-track { height:10px; border-radius:10px; background:rgba(0,0,0,.06); overflow:hidden; margin-bottom:8px }
 .bk-goal-fill { height:100%; border-radius:10px; background:var(--purple); transition:width .4s ease }
@@ -435,7 +435,7 @@ const EMPTY_MSG = {
 
 .bk-nums { display:flex; flex-direction:column; justify-content:center; gap:12px }
 .bk-num { display:flex; align-items:baseline; gap:8px }
-.bk-num span { font-family:'Fredoka One',cursive; font-size:26px; line-height:1; color:var(--text) }
+.bk-num span { font-family:var(--display); font-weight:700; font-size:26px; line-height:1; color:var(--text) }
 .bk-num i { font-style:normal; color:var(--gold); font-size:20px; margin-left:2px }
 .bk-num small { font-size:12px; font-weight:800; color:var(--muted) }
 

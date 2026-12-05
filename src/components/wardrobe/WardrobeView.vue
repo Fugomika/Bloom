@@ -251,13 +251,13 @@ const EMPTY_MSG = {
 /* ── Stats ── */
 .wr-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px }
 .wr-stat { border-radius:var(--r); padding:18px; color:#fff; min-width:0 }
-.wr-s1 { background:linear-gradient(135deg,#EC4899,#BE185D) }
-.wr-s2 { background:linear-gradient(135deg,#8B5CF6,#6D28D9) }
-.wr-s3 { background:linear-gradient(135deg,#94A3B8,#475569) }
-.wr-s4 { background:linear-gradient(135deg,#F59E0B,#D97706) }
-.wr-n { font-family:'Fredoka One',cursive; font-size:28px; line-height:1; display:block; word-break:break-word }
+.wr-s1 { color:#BE185D }
+.wr-s2 { color:#5B45BE }
+.wr-s3 { color:#475569 }
+.wr-s4 { color:#9A5B00 }
+.wr-n { font-family:var(--display); font-weight:700; font-size:28px; line-height:1; display:block; word-break:break-word }
 .wr-n-sm { font-size:19px; line-height:1.2 }
-.wr-l { font-size:10px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; opacity:.88; margin-top:5px }
+.wr-l { font-size:10px; font-weight:900;   opacity:.88; margin-top:5px }
 
 .wr-top-row { display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap }
 .wr-top-row .btn:disabled { opacity:.5; cursor:default }
@@ -266,13 +266,13 @@ const EMPTY_MSG = {
 .wr-chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px }
 .wr-chip {
   padding:6px 12px; border-radius:20px; border:2px solid var(--border); background:var(--surface);
-  font-family:'Nunito',sans-serif; font-size:12px; font-weight:800; color:var(--muted); cursor:pointer; white-space:nowrap; transition:all .15s;
+  font-family:var(--body); font-size:12px; font-weight:800; color:var(--muted); cursor:pointer; white-space:nowrap; transition:all .15s;
 }
 .wr-chip b { font-weight:900; color:var(--text); margin-left:2px }
 .wr-chip.on { border-color:var(--sun); background:var(--sun-lt); color:var(--sun-dk) }
 .wr-tools { display:flex; gap:8px; margin-bottom:12px }
 .wr-search {
-  flex:1; min-width:0; font-family:'Nunito',sans-serif; font-size:14px; font-weight:700; padding:9px 12px;
+  flex:1; min-width:0; font-family:var(--body); font-size:14px; font-weight:700; padding:9px 12px;
   border:2px solid rgba(0,0,0,.09); border-radius:var(--r-sm); background:#FAFAF5; color:var(--text); outline:none;
 }
 .wr-search:focus { border-color:var(--sun) }
@@ -280,7 +280,7 @@ const EMPTY_MSG = {
 .wr-colors { display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:16px }
 .wr-color { width:24px; height:24px; border-radius:50%; border:2px solid rgba(0,0,0,.12); cursor:pointer; padding:0 }
 .wr-color.on { box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--sun) }
-.wr-color-clear { border:none; background:none; font-family:'Nunito',sans-serif; font-size:12px; font-weight:800; color:var(--muted); cursor:pointer }
+.wr-color-clear { border:none; background:none; font-family:var(--body); font-size:12px; font-weight:800; color:var(--muted); cursor:pointer }
 
 /* ── Grid cards ── */
 .wr-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:12px }
@@ -304,7 +304,7 @@ const EMPTY_MSG = {
 /* ── Archive list ── */
 .wr-arch { display:flex; flex-direction:column; gap:18px }
 .wr-arch-group { display:flex; flex-direction:column; gap:8px }
-.wr-arch-head { display:flex; justify-content:space-between; font-family:'Fredoka One',cursive; font-size:14px; color:var(--muted); padding:0 2px }
+.wr-arch-head { display:flex; justify-content:space-between; font-family:var(--display); font-weight:700; font-size:14px; color:var(--muted); padding:0 2px }
 .wr-arch-item {
   display:flex; align-items:center; gap:12px; background:var(--surface); border-radius:var(--r-sm);
   padding:8px 12px 8px 8px; box-shadow:var(--sh); cursor:pointer; animation:fadeUp .2s ease;
@@ -314,7 +314,7 @@ const EMPTY_MSG = {
 .wr-arch-acts { display:flex; gap:6px; flex-shrink:0 }
 .wr-mini {
   padding:6px 10px; border-radius:8px; border:1.5px solid var(--border); background:var(--surface);
-  font-family:'Nunito',sans-serif; font-size:11.5px; font-weight:900; color:var(--muted); cursor:pointer; white-space:nowrap;
+  font-family:var(--body); font-size:11.5px; font-weight:900; color:var(--muted); cursor:pointer; white-space:nowrap;
 }
 .wr-mini-leaf { border-color:var(--leaf); color:var(--leaf-dk); background:var(--leaf-lt) }
 .wr-mini-red  { border-color:var(--red); background:var(--red); color:#fff }

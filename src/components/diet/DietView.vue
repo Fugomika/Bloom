@@ -518,7 +518,7 @@ function saveTargets() {
 <style scoped>
 .top-row { display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between }
 input[type=time] {
-  font-family:'Nunito',sans-serif; font-size:14px; font-weight:700; padding:9px 12px;
+  font-family:var(--body); font-size:14px; font-weight:700; padding:9px 12px;
   border:2px solid rgba(0,0,0,.09); border-radius:var(--r-sm); background:#FAFAF5; color:var(--text); outline:none
 }
 @media (pointer: coarse) { input[type=time] { font-size:16px } }
@@ -526,15 +526,15 @@ input[type=time] {
 .day-nav { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px }
 .day-btn { width:44px; height:44px; border:none; border-radius:var(--r-sm); background:var(--surface); box-shadow:var(--sh); font-size:22px; font-weight:900; color:var(--text); cursor:pointer }
 .day-btn:disabled { opacity:.3; cursor:default }
-.day-label { position:relative; flex:1; text-align:center; font-family:'Fredoka One',cursive; font-size:19px; padding:9px 0; cursor:pointer }
+.day-label { position:relative; flex:1; text-align:center; font-family:var(--display); font-weight:700; font-size:19px; padding:9px 0; cursor:pointer }
 /* the native date input sits invisibly over the label so a tap opens the picker */
 .day-label input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
 
 .meters { display:grid; grid-template-columns:1fr 1fr; gap:14px 20px }
 .meter-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px }
-.meter-label { font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; color:var(--muted) }
+.meter-label { font-size:11px; font-weight:900;   color:var(--muted) }
 .meter-val { font-size:12px; font-weight:800; color:var(--muted); white-space:nowrap }
-.meter-val b { font-family:'Fredoka One',cursive; font-weight:400; font-size:17px; color:var(--text) }
+.meter-val b { font-family:var(--display); font-weight:700; font-weight:400; font-size:17px; color:var(--text) }
 .bar { height:8px; border-radius:4px; background:rgba(0,0,0,.06); overflow:hidden }
 .bar-fill { height:100%; border-radius:4px; transition:width .4s ease, background .3s }
 .meter-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; min-height:20px }
@@ -556,7 +556,7 @@ input[type=time] {
 
 .entry { display:flex; gap:12px; padding:12px 14px; background:var(--surface); border-radius:var(--r-sm); margin-bottom:7px; box-shadow:var(--sh); cursor:pointer; animation:fadeUp .2s ease }
 .entry.static { cursor:default; align-items:center }
-.entry-time { font-family:'Fredoka One',cursive; font-size:14px; color:var(--sun-dk); width:44px; flex-shrink:0; padding-top:1px }
+.entry-time { font-family:var(--display); font-weight:700; font-size:14px; color:var(--sun-dk); width:44px; flex-shrink:0; padding-top:1px }
 .entry-time.wide { width:92px }
 .entry-body { flex:1; min-width:0 }
 .entry-text { font-size:14px; font-weight:700; white-space:pre-wrap; overflow-wrap:anywhere }
@@ -586,11 +586,11 @@ input[type=time] {
 .del { color:#DC2626; margin-right:auto }
 
 .body-stats { display:flex; gap:26px; flex-wrap:wrap; margin-bottom:14px }
-.bs-num { font-family:'Fredoka One',cursive; font-size:24px; line-height:1.1 }
+.bs-num { font-family:var(--display); font-weight:700; font-size:24px; line-height:1.1 }
 .bs-lbl { font-size:11px; font-weight:800; color:var(--muted); margin-top:2px }
 /* the SVG scales with its viewBox, so cap the width or text and dots balloon on desktop */
 .chart { width:100%; max-width:560px; height:auto; display:block }
-.ax { font-size:10px; font-weight:800; fill:var(--muted); font-family:'Nunito',sans-serif }
+.ax { font-size:10px; font-weight:800; fill:var(--muted); font-family:var(--body) }
 .grid { stroke:rgba(0,0,0,.08); stroke-width:1 }
 .target { stroke:var(--leaf); stroke-width:1.5; stroke-dasharray:5 4 }
 .line { fill:none; stroke:var(--sun-dk); stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round }

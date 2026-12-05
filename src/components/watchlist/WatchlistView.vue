@@ -355,8 +355,8 @@ function startWatching() {
 
 .wl-pick-btn {
   padding:9px 18px; border-radius:var(--r-sm);
-  border:2px solid var(--sun); background:rgba(251,191,36,.1);
-  cursor:pointer; font-family:'Nunito',sans-serif; font-size:13px; font-weight:900;
+  border:2px solid var(--sun); background:var(--surface);
+  cursor:pointer; font-family:var(--body); font-size:13px; font-weight:900;
   color:var(--sun-dk); transition:all .18s;
   display:inline-flex; align-items:center; gap:6px;
 }
@@ -372,12 +372,12 @@ function startWatching() {
 }
 .wl-banner-ee   { font-size:26px; flex-shrink:0 }
 .wl-banner-text { flex:1; min-width:0 }
-.wl-banner-title { display:block; font-family:'Fredoka One',cursive; font-size:14px; color:var(--text) }
+.wl-banner-title { display:block; font-family:var(--display); font-weight:700; font-size:14px; color:var(--text) }
 .wl-banner-sub   { display:block; font-size:11px; font-weight:700; color:var(--muted); margin-top:2px }
 .wl-banner-btn {
   flex-shrink:0; padding:7px 14px; border-radius:var(--r-sm); white-space:nowrap;
   border:2px solid var(--sun); background:var(--sun);
-  cursor:pointer; font-family:'Nunito',sans-serif; font-size:12px; font-weight:900;
+  cursor:pointer; font-family:var(--body); font-size:12px; font-weight:900;
   color:#78350F; transition:all .18s;
 }
 .wl-banner-btn:hover { background:#FCD34D }
@@ -422,7 +422,7 @@ function startWatching() {
 
 .wl-body  { flex:1; min-width:0 }
 .wl-title {
-  font-family:'Fredoka One',cursive; font-size:16px; color:var(--text);
+  font-family:var(--display); font-weight:700; font-size:16px; color:var(--text);
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:4px;
 }
 .wl-meta         { display:flex; align-items:center; gap:6px; flex-wrap:wrap }
@@ -465,13 +465,13 @@ function startWatching() {
 .wl-confirm-text { font-size:11px; font-weight:800; color:var(--muted); white-space:nowrap }
 .wl-confirm-yes {
   padding:5px 10px; border-radius:7px; border:none; cursor:pointer;
-  background:#EF4444; color:#fff; font-family:'Nunito',sans-serif;
+  background:#EF4444; color:#fff; font-family:var(--body);
   font-size:11px; font-weight:900; transition:all .15s;
 }
 .wl-confirm-yes:hover { background:#DC2626 }
 .wl-confirm-no {
   padding:5px 10px; border-radius:7px; border:1.5px solid var(--border); cursor:pointer;
-  background:var(--surface); color:var(--muted); font-family:'Nunito',sans-serif;
+  background:var(--surface); color:var(--muted); font-family:var(--body);
   font-size:11px; font-weight:800; transition:all .15s;
 }
 .wl-confirm-no:hover { border-color:var(--sun); color:var(--sun-dk) }
@@ -503,12 +503,12 @@ function startWatching() {
 .wl-list-card .wl-del     { position:absolute; top:8px; right:8px }
 
 /* ── Modal segments ──────────────────────────────────────────── */
-.wl-seg-label { font-size:11px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; margin-top:4px }
+.wl-seg-label { font-size:11px; font-weight:900;   color:var(--muted); margin-bottom:8px; margin-top:4px }
 .wl-seg-row  { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap }
 .wl-seg {
   flex:1; padding:9px 14px; border-radius:var(--r-sm);
   border:2px solid var(--border); background:var(--surface);
-  cursor:pointer; font-family:'Nunito',sans-serif; font-size:13px; font-weight:800; color:var(--muted);
+  cursor:pointer; font-family:var(--body); font-size:13px; font-weight:800; color:var(--muted);
   transition:all .18s;
 }
 .wl-seg.on    { border-color:var(--sun); background:rgba(251,191,36,.1); color:var(--sun-dk) }
@@ -527,14 +527,14 @@ function startWatching() {
 
 .wlp-head  { display:flex; align-items:center; gap:12px; text-align:left; margin-bottom:20px }
 .wlp-ee    { font-size:36px; flex-shrink:0 }
-.wlp-title { font-family:'Fredoka One',cursive; font-size:20px; color:var(--text); line-height:1.2 }
+.wlp-title { font-family:var(--display); font-weight:700; font-size:20px; color:var(--text); line-height:1.2 }
 .wlp-sub   { font-size:12px; font-weight:700; color:var(--muted); margin-top:2px }
 
 .wlp-mood-row { display:flex; gap:8px; justify-content:center; margin-bottom:16px }
 .wlp-mood {
   padding:7px 16px; border-radius:20px;
   border:2px solid var(--border); background:var(--surface);
-  cursor:pointer; font-family:'Nunito',sans-serif; font-size:12px; font-weight:800; color:var(--muted);
+  cursor:pointer; font-family:var(--body); font-size:12px; font-weight:800; color:var(--muted);
   transition:all .18s;
 }
 .wlp-mood.on    { border-color:var(--sun); background:rgba(251,191,36,.12); color:var(--sun-dk) }
@@ -552,7 +552,7 @@ function startWatching() {
 
 .wlp-result-type { font-size:34px }
 .wlp-result-name {
-  font-family:'Fredoka One',cursive; font-size:22px; color:var(--sun-dk); line-height:1.2;
+  font-family:var(--display); font-weight:700; font-size:22px; color:var(--sun-dk); line-height:1.2;
 }
 .wlp-result-meta { font-size:12px; font-weight:700; color:var(--muted) }
 .wlp-result-pri  { font-size:11px; font-weight:800; padding:3px 12px; border-radius:20px; margin-top:2px }

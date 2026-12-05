@@ -62,7 +62,7 @@ final class Rows {
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.row_task);
         v.setTextViewText(R.id.box, done ? "☑" : "☐");
         v.setTextViewText(R.id.text, t.optString("title"));
-        v.setTextColor(R.id.text, done ? 0xFF9CA3AF : 0xFF1A0E00);
+        v.setTextColor(R.id.text, done ? 0xFF8A968F : 0xFF14241D);
         v.setInt(R.id.text, "setPaintFlags", Paint.ANTI_ALIAS_FLAG | (done ? Paint.STRIKE_THRU_TEXT_FLAG : 0));
         v.setOnClickFillInIntent(R.id.row, new Intent().putExtra("id", t.optString("id")).putExtra("done", !done));
         return v;

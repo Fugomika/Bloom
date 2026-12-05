@@ -176,7 +176,7 @@ function toggleMobileNav(key) {
   transition: all .2s;
   position: relative;
   overflow: hidden;
-  font-family: 'Nunito', sans-serif;
+  font-family:var(--body);
 }
 .stog-card::before {
   content: '';
@@ -192,6 +192,10 @@ function toggleMobileNav(key) {
   box-shadow: 0 2px 12px rgba(0,0,0,.1);
 }
 .stog-card:not(.on) { opacity: .5 }
+.stog-card.on { border-color: var(--sun); box-shadow: none }
+.stog-card.on::before { display: none }
+.stog-card .stog-icon-wrap.on { background: var(--sidebar) !important }
+.stog-card .stog-icon-wrap.on .stog-icon { color: var(--sun) }
 .stog-card:hover { opacity: 1 }
 @media (hover:hover) and (pointer:fine) {
   .stog-card:hover { transform: translateY(-2px) }

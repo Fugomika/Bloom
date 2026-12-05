@@ -97,15 +97,15 @@ const w = last7()
 }
 .habit-head { display:flex; align-items:flex-start; gap:11px; margin-bottom:13px }
 .h-emoji-wrap { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0 }
-.h-name { font-family:'Fredoka One',cursive; font-size:16px }
+.h-name { font-family:var(--display); font-weight:700; font-size:16px }
 .streak-row { display:flex; align-items:center; gap:4px; font-size:12px; font-weight:800; margin-top:2px }
-.streak-num { font-family:'Fredoka One',cursive; font-size:14px }
+.streak-num { font-family:var(--display); font-weight:700; font-size:14px }
 .week-row { display:flex; gap:4px; margin-bottom:12px }
 .wd-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px }
-.wd-lbl { font-size:9px; font-weight:900; color:var(--muted); text-transform:uppercase }
+.wd-lbl { font-size:9px; font-weight:900; color:var(--muted);  }
 .dot { width:24px; height:24px; border-radius:50%; background:rgba(0,0,0,.06); transition:background .2s }
 .dot.today { outline:2.5px solid var(--sun); outline-offset:2px }
-.cin-btn { width:100%; padding:8px; border-radius:9px; border:2.5px solid rgba(0,0,0,.1); background:transparent; font-family:'Nunito',sans-serif; font-weight:900; font-size:12.5px; cursor:pointer; transition:all .18s; color:var(--text) }
+.cin-btn { width:100%; padding:8px; border-radius:9px; border:2.5px solid rgba(0,0,0,.1); background:transparent; font-family:var(--body); font-weight:900; font-size:12.5px; cursor:pointer; transition:all .18s; color:var(--text) }
 .habit-del { background:none; border:none; cursor:pointer; font-size:13px; color:#D1D5DB; padding:4px; border-radius:6px; transition:all .15s; flex-shrink:0 }
 .habit-del:hover { background:#FEE2E2; color:#DC2626 }
 /* habit color themes */

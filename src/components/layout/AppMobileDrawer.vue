@@ -62,7 +62,7 @@ const emit = defineEmits(['navigate', 'close', 'signout'])
   padding: 4px 10px 14px;
 }
 .mdrawer-title {
-  font-family: 'Fredoka One', cursive;
+  font-family:var(--display); font-weight:700;
   font-size: 18px;
   color: #fff;
 }
@@ -89,7 +89,7 @@ const emit = defineEmits(['navigate', 'close', 'signout'])
   background: none;
   border-radius: var(--r-sm);
   color: rgba(255,255,255,.6);
-  font-family: 'Nunito', sans-serif;
+  font-family:var(--body);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -97,7 +97,7 @@ const emit = defineEmits(['navigate', 'close', 'signout'])
   transition: all .18s;
 }
 .mdrawer-item:hover { background: var(--sidebar-hover); color: rgba(255,255,255,.85) }
-.mdrawer-item.active { background: var(--sidebar-active); color: #fff }
+.mdrawer-item.active { background: var(--sun); color: var(--sidebar) }
 .mdi-icon { display: flex; flex-shrink: 0 }
 .mdrawer-divider { height: 1px; background: rgba(255,255,255,.08); margin: 8px 4px }
 .mdrawer-signout:hover { background: rgba(239,68,68,.18); color: rgba(255,100,100,.9) }

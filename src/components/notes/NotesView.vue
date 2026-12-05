@@ -85,7 +85,7 @@ function noteDate(n) { const d = new Date(n.at); return `${MONTHS[d.getMonth()]}
 @media (hover:hover) and (pointer:fine) {
   .note-card:hover { transform:translateY(-5px) rotate(.4deg); box-shadow:var(--sh-lg) }
 }
-.note-card h3 { font-family:'Fredoka One',cursive; font-size:16px; margin-bottom:7px }
+.note-card h3 { font-family:var(--display); font-weight:700; font-size:16px; margin-bottom:7px }
 .note-card p { font-size:13px; font-weight:600; opacity:.7; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; line-height:1.55; white-space:pre-line }
 .note-ts { position:absolute; bottom:11px; right:12px; font-size:10px; font-weight:800; opacity:.45 }
 .note-del { position:absolute; top:9px; right:9px; width:32px; height:32px; border-radius:9px; border:none; cursor:pointer; opacity:0; transition:opacity .15s; background:rgba(0,0,0,.1); font-size:11px; display:flex; align-items:center; justify-content:center }

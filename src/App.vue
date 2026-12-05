@@ -3,6 +3,7 @@ import { watch, onMounted, onBeforeUnmount } from 'vue'
 import { user, initAuth, signOut } from './composables/useAuth.js'
 import { load, loading, reset } from './composables/useStore.js'
 import { activeSection, go } from './composables/useNavigation.js'
+import SkyBackground from './components/layout/SkyBackground.vue'
 import LoginView    from './components/auth/LoginView.vue'
 import BloomLogo    from './components/ui/BloomLogo.vue'
 import AppSidebar   from './components/layout/AppSidebar.vue'
@@ -47,6 +48,8 @@ async function handleSignOut() {
 </script>
 
 <template>
+  <SkyBackground />
+
   <!-- Not signed in -->
   <LoginView v-if="!user" />
 
@@ -97,7 +100,7 @@ async function handleSignOut() {
   margin-bottom: 16px;
 }
 .app-loading-text {
-  font-family: 'Fredoka One', cursive;
+  font-family:var(--display); font-weight:700;
   font-size: 22px;
   color: var(--sun-dk);
 }

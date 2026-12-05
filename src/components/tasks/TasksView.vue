@@ -88,7 +88,7 @@ const EMPTY = {
           <div class="due-row">
             <input type="date" v-model="tDue" :disabled="tBacklog"/>
             <button class="backlog-toggle" :class="{ on: tBacklog }" @click="tBacklog = !tBacklog"
-                    title="No due date — send to backlog">📥 Backlog</button>
+                    title="No due date — send to backlog">Backlog</button>
           </div>
         </div>
       </div>
@@ -99,9 +99,9 @@ const EMPTY = {
       <button class="ftab" :class="{ active: tFilter === 'log' }"     @click="setFilter('log')">Log</button>
       <button class="ftab" :class="{ active: tFilter === 'all' }"     @click="setFilter('all')">All</button>
       <button class="ftab" :class="{ active: tFilter === 'active' }"  @click="setFilter('active')">Active</button>
-      <button class="ftab" :class="{ active: tFilter === 'today' }"   @click="setFilter('today')">☀️ Today{{ todayCount ? ` (${todayCount})` : '' }}</button>
-      <button class="ftab" :class="{ active: tFilter === 'date' }"    @click="setFilter('date')">📅 By Date</button>
-      <button class="ftab" :class="{ active: tFilter === 'backlog' }" @click="setFilter('backlog')">📥 Backlog{{ backlogCount ? ` (${backlogCount})` : '' }}</button>
+      <button class="ftab" :class="{ active: tFilter === 'today' }"   @click="setFilter('today')">Today{{ todayCount ? ` (${todayCount})` : '' }}</button>
+      <button class="ftab" :class="{ active: tFilter === 'date' }"    @click="setFilter('date')">By Date</button>
+      <button class="ftab" :class="{ active: tFilter === 'backlog' }" @click="setFilter('backlog')">Backlog{{ backlogCount ? ` (${backlogCount})` : '' }}</button>
       <button class="ftab" :class="{ active: tFilter === 'done' }"    @click="setFilter('done')">Done ✓</button>
     </div>
 
@@ -128,7 +128,7 @@ const EMPTY = {
           <div class="chk" :class="{ on: x.done }" @click="toggleTask(x.id)">{{ x.done ? '✓' : '' }}</div>
           <span class="task-title">{{ x.title }}</span>
           <span v-if="x.due" class="due" :class="{ late: overdue(x.due) && !x.done }"><AppIcon name="calendar" :size="11" /> {{ fmtDate(x.due) }}</span>
-          <span v-else class="due backlog-chip">📥 Backlog</span>
+          <span v-else class="due backlog-chip">Backlog</span>
           <span class="badge" :class="`b-${x.pri}`">{{ x.pri }}</span>
           <button class="del-btn" @click="delTask(x.id)"><AppIcon name="trash" :size="14" /></button>
         </div>
@@ -149,7 +149,7 @@ const EMPTY = {
 .backlog-toggle {
   flex-shrink:0; padding:9px 12px; border-radius:var(--r-sm); white-space:nowrap;
   border:2px solid var(--border); background:var(--surface);
-  cursor:pointer; font-family:'Nunito',sans-serif; font-size:12px; font-weight:800; color:var(--muted);
+  cursor:pointer; font-family:var(--body); font-size:12px; font-weight:800; color:var(--muted);
   transition:all .18s;
 }
 .backlog-toggle:hover { border-color:var(--sun); color:var(--sun-dk) }
@@ -158,24 +158,25 @@ const EMPTY = {
 .date-bar {
   display:flex; align-items:center; gap:10px; flex-wrap:wrap;
   background:var(--surface); border:2px solid var(--border); border-radius:var(--r-sm);
-  padding:10px 14px; margin-top:12px; animation:fadeUp .2s ease;
+  padding:10px 14px; margin-top:12px; ;
 }
 .date-bar label { font-size:12px; font-weight:800; color:var(--muted) }
 .date-bar input[type=date] { width:auto }
 .date-today {
   padding:6px 12px; border-radius:var(--r-sm); border:2px solid var(--sun);
   background:rgba(251,191,36,.1); cursor:pointer;
-  font-family:'Nunito',sans-serif; font-size:12px; font-weight:900; color:var(--sun-dk);
+  font-family:var(--body); font-size:12px; font-weight:900; color:var(--sun-dk);
   transition:all .15s;
 }
 .date-today:hover { background:rgba(251,191,36,.22) }
 
 .backlog-chip { color:var(--muted); opacity:.75 }
 
-.log { display:flex; flex-direction:column; gap:12px; margin-top:12px }
-.log-day { background:var(--surface); border-radius:var(--r-sm); padding:12px 16px; box-shadow:var(--sh) }
+.log { columns:2 340px; column-gap:14px }
+.log-day { break-inside:avoid; margin-bottom:14px; background:var(--surface); border:1px solid rgba(255,255,255,.75); border-radius:var(--r); padding:16px 18px; box-shadow:var(--sh) }
+.log-day:first-child { border:2px solid var(--sun) }
 .log-day header { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px }
-.log-day h3 { font-family:'Fredoka One',cursive; font-size:15px }
+.log-day h3 { font-family:var(--display); font-weight:800; font-size:18px }
 .log-day header span { font-size:12px; font-weight:900; color:var(--muted) }
 .log-row { display:flex; align-items:center; gap:12px; padding:6px 0 }
 .log-row .task-title { cursor:pointer; min-width:0; overflow-wrap:anywhere }
@@ -184,7 +185,7 @@ const EMPTY = {
 .log-row .del-btn { padding:4px }
 
 .task-list { display:flex; flex-direction:column; gap:8px }
-.task-item { background:var(--surface); border-radius:var(--r-sm); padding:12px 16px; display:flex; align-items:center; gap:12px; box-shadow:var(--sh); border:2px solid transparent; transition:all .18s; animation:fadeUp .22s ease }
+.task-item { background:var(--surface); border-radius:var(--r-sm); padding:12px 16px; display:flex; align-items:center; gap:12px; box-shadow:var(--sh); border:2px solid transparent; transition:all .18s;  }
 .task-item:hover { border-color:var(--sun-lt) }
 @media (hover:hover) and (pointer:fine) {
   .task-item:hover { transform:translateX(3px) }

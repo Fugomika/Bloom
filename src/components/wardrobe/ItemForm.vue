@@ -373,7 +373,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 </template>
 
 <style scoped>
-.wf-label { font-size:11px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:8px }
+.wf-label { font-size:11px; font-weight:900;   color:var(--muted); margin-bottom:8px }
 
 /* ── Photo ── */
 .wf-photo-row { display:flex; gap:14px; margin-bottom:16px; align-items:flex-start }
@@ -383,7 +383,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 }
 .wf-photo.empty { border-style:dashed; border-color:rgba(0,0,0,.15); background:#FAFAF5 }
 .wf-photo-empty { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:30px }
-.wf-photo-empty small { font-family:'Nunito',sans-serif; font-size:11px; font-weight:800; color:var(--muted) }
+.wf-photo-empty small { font-family:var(--body); font-size:11px; font-weight:800; color:var(--muted) }
 .wf-busy {
   position:absolute; inset:0; background:rgba(255,251,235,.88); display:flex; flex-direction:column;
   align-items:center; justify-content:center; gap:7px; font-size:10.5px; font-weight:900; color:var(--sun-dk); padding:10px;
@@ -412,7 +412,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 .wf-cat-card {
   display:flex; flex-direction:column; align-items:center; gap:3px;
   padding:9px 4px; border-radius:var(--r-sm); border:2px solid var(--border); background:var(--surface);
-  cursor:pointer; font-family:'Nunito',sans-serif; font-size:10px; font-weight:800; color:var(--muted);
+  cursor:pointer; font-family:var(--body); font-size:10px; font-weight:800; color:var(--muted);
   transition:all .18s; text-align:center; line-height:1.15;
 }
 .wf-cat-icon { font-size:18px }
@@ -428,7 +428,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 .wf-chips, .wf-reasons { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px }
 .wf-chip {
   padding:7px 12px; border-radius:20px; border:2px solid var(--border); background:var(--surface);
-  font-family:'Nunito',sans-serif; font-size:12px; font-weight:800; color:var(--muted); cursor:pointer; transition:all .15s;
+  font-family:var(--body); font-size:12px; font-weight:800; color:var(--muted); cursor:pointer; transition:all .15s;
 }
 .wf-chip.on { border-color:var(--sun); background:var(--sun-lt); color:var(--sun-dk) }
 .wf-chip:hover { border-color:var(--sun) }

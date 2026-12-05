@@ -322,20 +322,20 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 </template>
 
 <style scoped>
-.bf-label { font-size:11px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:8px }
+.bf-label { font-size:11px; font-weight:900;   color:var(--muted); margin-bottom:8px }
 .bf-sm { padding:7px 12px; font-size:12px }
 .btn:disabled { opacity:.5; cursor:default }
 
 /* ── Search ── */
 .bf-search {
-  width:100%; font-family:'Nunito',sans-serif; font-size:15px; font-weight:700; padding:11px 14px;
+  width:100%; font-family:var(--body); font-size:15px; font-weight:700; padding:11px 14px;
   border:2px solid rgba(0,0,0,.09); border-radius:var(--r-sm); background:#FAFAF5; color:var(--text); outline:none; margin-bottom:12px;
 }
 .bf-search:focus { border-color:var(--sun); box-shadow:0 0 0 3px rgba(251,191,36,.15) }
 .bf-results { display:flex; flex-direction:column; gap:6px; min-height:160px; max-height:52dvh; overflow-y:auto }
 .bf-result {
   display:flex; gap:12px; align-items:center; padding:8px; border-radius:var(--r-sm);
-  border:2px solid transparent; background:var(--surface); cursor:pointer; text-align:left; font-family:'Nunito',sans-serif; transition:all .15s;
+  border:2px solid transparent; background:var(--surface); cursor:pointer; text-align:left; font-family:var(--body); transition:all .15s;
 }
 .bf-result:hover { border-color:var(--sun); background:var(--sun-lt) }
 .bf-result-cover { width:44px; aspect-ratio:2/3; border-radius:5px; overflow:hidden; flex-shrink:0; box-shadow:var(--sh) }
@@ -357,7 +357,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 .bf-seg { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-bottom:14px }
 .bf-seg-btn {
   padding:9px 4px; border-radius:var(--r-sm); border:2px solid var(--border); background:var(--surface);
-  font-family:'Nunito',sans-serif; font-size:11.5px; font-weight:800; color:var(--muted); cursor:pointer; transition:all .15s;
+  font-family:var(--body); font-size:11.5px; font-weight:800; color:var(--muted); cursor:pointer; transition:all .15s;
 }
 .bf-stars { display:flex; gap:4px; margin-bottom:12px }
 .bf-star { border:none; background:none; font-size:30px; line-height:1; cursor:pointer; color:rgba(0,0,0,.14); padding:2px; transition:transform .12s, color .12s }
@@ -368,7 +368,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 .bf-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px }
 .bf-chip {
   padding:6px 11px; border-radius:20px; border:2px solid var(--border); background:var(--surface);
-  font-family:'Nunito',sans-serif; font-size:11.5px; font-weight:800; color:var(--muted); cursor:pointer; transition:all .15s;
+  font-family:var(--body); font-size:11.5px; font-weight:800; color:var(--muted); cursor:pointer; transition:all .15s;
 }
 .bf-chip.on { border-color:var(--sun); background:var(--sun-lt); color:var(--sun-dk) }
 

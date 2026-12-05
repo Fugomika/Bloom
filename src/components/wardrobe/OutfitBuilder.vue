@@ -150,7 +150,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 .ob-head { display:flex; align-items:center; justify-content:space-between }
 .ob-fav { border:none; background:none; font-size:24px; cursor:pointer; color:var(--muted); line-height:1 }
 .ob-fav.on { color:var(--gold) }
-.ob-label { font-size:11px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:8px }
+.ob-label { font-size:11px; font-weight:900;   color:var(--muted); margin-bottom:8px }
 
 .ob-selected {
   display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; margin-bottom:12px;
@@ -171,7 +171,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 .ob-cats::-webkit-scrollbar { display:none }
 .ob-cat {
   flex-shrink:0; padding:6px 11px; border-radius:20px; border:2px solid var(--border); background:var(--surface);
-  font-family:'Nunito',sans-serif; font-size:11.5px; font-weight:800; color:var(--muted); cursor:pointer; white-space:nowrap;
+  font-family:var(--body); font-size:11.5px; font-weight:800; color:var(--muted); cursor:pointer; white-space:nowrap;
 }
 .ob-cat.on { border-color:var(--sun); background:var(--sun-lt); color:var(--sun-dk) }
 
@@ -186,7 +186,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 .ob-pick.on { border-color:var(--sun) }
 .ob-pick-img { aspect-ratio:1 }
 .ob-pick-name {
-  font-family:'Nunito',sans-serif; font-size:10.5px; font-weight:800; color:var(--text);
+  font-family:var(--body); font-size:10.5px; font-weight:800; color:var(--text);
   padding:4px 6px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
 .ob-check {

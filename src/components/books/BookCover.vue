@@ -36,7 +36,7 @@ const spine = computed(() => {
   padding:10% 9% 10% 14%; color:#fff; box-shadow:inset 6px 0 0 rgba(0,0,0,.18);
 }
 .bc-title {
-  font-family:'Fredoka One',cursive; font-size:max(9px, 12cqi); line-height:1.15;
+  font-family:var(--display); font-weight:700; font-size:max(9px, 12cqi); line-height:1.15;
   display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word;
 }
 .bc-author { font-size:max(8px, 8.5cqi); font-weight:800; opacity:.85; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }

@@ -291,7 +291,7 @@ const calYearRange = computed(() => {
     <div v-else-if="activeCal">
       <div class="life-breadcrumb">
         <button class="btn btn-ghost" style="font-size:12px;padding:5px 12px" @click="backToList">← Back</button>
-        <div style="font-family:'Fredoka One',cursive;font-size:20px;flex:1">{{ activeCal.emoji }} {{ activeCal.name }}</div>
+        <div style="font-family:var(--display); font-weight:700;font-size:20px;flex:1">{{ activeCal.emoji }} {{ activeCal.name }}</div>
         <button class="btn btn-ghost" style="font-size:12px;padding:5px 12px" @click="openCalModal(activeCalId)"><AppIcon name="pencil" :size="12" /> Edit</button>
       </div>
 
@@ -362,7 +362,7 @@ const calYearRange = computed(() => {
             <div style="border-top:1px solid var(--border);margin:14px 0"></div>
           </div>
 
-          <div style="font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px">All Events</div>
+          <div style="font-size:10px;font-weight:900; color:var(--muted);margin-bottom:10px">All Events</div>
 
           <div v-if="!allEvts.length" style="color:var(--muted);font-size:13px;font-weight:700;padding:6px 0">No events yet — click any dot!</div>
           <div v-else>
@@ -503,7 +503,7 @@ const calYearRange = computed(() => {
 }
 .cl-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:8px }
 .cl-icon { width:42px; height:42px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0 }
-.cl-name { font-family:'Fredoka One',cursive; font-size:17px }
+.cl-name { font-family:var(--display); font-weight:700; font-size:17px }
 .cl-meta { font-size:11px; font-weight:800; color:var(--muted); margin-top:2px }
 .cl-acts { margin-left:auto; display:flex; gap:3px; flex-shrink:0 }
 .evt-act { border:none; background:none; cursor:pointer; padding:4px 6px; border-radius:6px; color:var(--muted); transition:all .15s; display:flex; align-items:center }
@@ -523,8 +523,8 @@ const calYearRange = computed(() => {
 @media (hover:hover) and (pointer:fine) {
   .life-stat:hover { transform:translateY(-3px) }
 }
-.life-stat .ls-n { font-family:'Fredoka One',cursive; font-size:22px; line-height:1.2 }
-.life-stat .ls-l { font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-top:3px }
+.life-stat .ls-n { font-family:var(--display); font-weight:700; font-size:22px; line-height:1.2 }
+.life-stat .ls-l { font-size:10px; font-weight:900;   color:var(--muted); margin-top:3px }
 
 /* Two-column layout */
 .life-two-col { display:grid; grid-template-columns:max-content 1fr; gap:16px; align-items:start }
@@ -581,7 +581,7 @@ const calYearRange = computed(() => {
 .evt-bar-fill { position:absolute; top:0; bottom:0; border-radius:3px; min-width:4px }
 .evt-acts { display:flex; gap:3px; flex-shrink:0 }
 .evt-pg { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; padding-top:12px; border-top:1px solid var(--border) }
-.pg-btn { border:none; background:rgba(0,0,0,.06); cursor:pointer; font-family:'Nunito',sans-serif; font-weight:900; font-size:12px; padding:6px 18px; border-radius:8px; transition:all .15s; color:var(--text) }
+.pg-btn { border:none; background:rgba(0,0,0,.06); cursor:pointer; font-family:var(--body); font-weight:900; font-size:12px; padding:6px 18px; border-radius:8px; transition:all .15s; color:var(--text) }
 .pg-btn:hover:not(:disabled) { background:var(--sun-lt); color:var(--sun-dk) }
 .pg-btn:disabled { opacity:.3; cursor:default }
 .pg-info { font-size:12px; font-weight:800; color:var(--muted) }
@@ -589,9 +589,9 @@ const calYearRange = computed(() => {
 /* Selected month panel */
 .life-sel-wrap { background:var(--bg); border-radius:var(--r-sm); padding:13px 14px; margin-bottom:4px; border:2px solid var(--sun-lt) }
 .life-sel-hd { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:10px }
-.life-sel-date { font-family:'Fredoka One',cursive; font-size:18px }
+.life-sel-date { font-family:var(--display); font-weight:700; font-size:18px }
 .life-sel-age { font-size:11px; font-weight:800; color:var(--muted); margin-top:2px }
-.life-sel-x { border:none; background:rgba(0,0,0,.08); border-radius:6px; cursor:pointer; font-size:12px; padding:3px 8px; color:var(--muted); font-family:'Nunito',sans-serif; font-weight:900; transition:background .15s }
+.life-sel-x { border:none; background:rgba(0,0,0,.08); border-radius:6px; cursor:pointer; font-size:12px; padding:3px 8px; color:var(--muted); font-family:var(--body); font-weight:900; transition:background .15s }
 .life-sel-x:hover { background:rgba(0,0,0,.14) }
 .life-sel-evt { display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:var(--r-xs); cursor:pointer; transition:all .15s; margin-bottom:5px; border-left:3px solid transparent }
 .life-sel-evt:hover { filter:brightness(.97) }

@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { DB, todayKcal, updateTask, updateHabitIns } from '../../composables/useStore.js'
-import { streak, today, thisYM, fmtIDR } from '../../utils/date.js'
+import { streak, today, localDate, thisYM, fmtIDR } from '../../utils/date.js'
 import { MONTHS, DAYS, WARDROBE_CATEGORIES } from '../../utils/constants.js'
 import { go } from '../../composables/useNavigation.js'
 import { confetti } from '../../composables/useConfetti.js'
@@ -23,7 +23,8 @@ const stWkt    = computed(() => DB.workouts.filter(w => w.date === t).length)
 const stPend   = computed(() => DB.tasks.filter(x => !x.done).length)
 const stStreak = computed(() => DB.habits.reduce((m, h) => Math.max(m, streak(h.ins)), 0))
 
-const activeTasks = computed(() => DB.tasks.filter(x => !x.done).slice(0, 5))
+const todayTasks = computed(() => DB.tasks.filter(x => x.due === localDate()).sort((a, b) => a.at - b.at))
+const todayDone  = computed(() => todayTasks.value.filter(x => x.done).length)
 const recentNotes = computed(() => [...DB.notes].sort((a, b) => b.at - a.at).slice(0, 3))
 const todayWkt    = computed(() => DB.workouts.filter(w => w.date === t))
 
@@ -79,27 +80,30 @@ function qHabit(id) {
       <div class="greeting-sub">{{ greetSub }}</div>
     </div>
 
-    <div class="stats-row">
-      <div class="stat c-sun" ><span class="se"><AppIcon name="apple" :size="24" /></span><span class="sn">{{ stCal }}</span><div class="sl">kcal today</div><span class="sb"><AppIcon name="apple" :size="72" /></span></div>
-      <div class="stat c-leaf"><span class="se"><AppIcon name="activity" :size="24" /></span><span class="sn">{{ stWkt }}</span><div class="sl">workouts</div><span class="sb"><AppIcon name="activity" :size="72" /></span></div>
-      <div class="stat c-coral"><span class="se"><AppIcon name="clipboard" :size="24" /></span><span class="sn">{{ stPend }}</span><div class="sl">tasks left</div><span class="sb"><AppIcon name="clipboard" :size="72" /></span></div>
-      <div class="stat c-red"><span class="se"><AppIcon name="flame" :size="24" /></span><span class="sn">{{ stStreak }}</span><div class="sl">best streak</div><span class="sb"><AppIcon name="flame" :size="72" /></span></div>
+    <div class="card today">
+      <div class="today-head">
+        <h2>Today</h2>
+        <span v-if="todayTasks.length">{{ todayDone }} of {{ todayTasks.length }} done</span>
+        <button class="btn btn-ghost" @click="go('tasks')">Open tasks</button>
+      </div>
+      <div v-if="todayTasks.length" class="today-track"><div :style="{ width: `${todayDone / todayTasks.length * 100}%` }"></div></div>
+      <div v-if="todayTasks.length" class="today-list">
+        <label v-for="x in todayTasks" :key="x.id" class="today-item" :class="{ done: x.done }">
+          <input type="checkbox" :checked="x.done" @change="qToggle(x.id)"/>
+          <span>{{ x.title }}</span>
+        </label>
+      </div>
+      <p v-else class="today-empty">Nothing planned for today. Add a task to start the list.</p>
     </div>
 
-    <div class="dash-grid">
-      <!-- Active Tasks -->
-      <div class="card">
-        <div class="widget-title">Active Tasks</div>
-        <div v-if="activeTasks.length">
-          <div v-for="x in activeTasks" :key="x.id" class="qitem">
-            <div class="chk" :class="{ on: x.done }" @click="qToggle(x.id)">{{ x.done ? '✓' : '' }}</div>
-            <span style="flex:1;font-weight:700;font-size:13px">{{ x.title }}</span>
-            <span class="badge" :class="`b-${x.pri}`">{{ x.pri }}</span>
-          </div>
-        </div>
-        <div v-else class="empty" style="padding:18px"><span class="ee" style="font-size:34px">🎉</span><p>All caught up!</p></div>
-      </div>
+    <dl class="strip card">
+      <div><dt>Calories today</dt><dd>{{ stCal }}</dd></div>
+      <div><dt>Workouts today</dt><dd>{{ stWkt }}</dd></div>
+      <div><dt>Open tasks</dt><dd>{{ stPend }}</dd></div>
+      <div><dt>Best streak</dt><dd>{{ stStreak }}</dd></div>
+    </dl>
 
+    <div class="dash-grid">
       <!-- Today's Habits -->
       <div class="card">
         <div class="widget-title">Today's Habits</div>
@@ -125,7 +129,7 @@ function qHabit(id) {
               stroke-linecap="round" transform="rotate(-90 35 35)"/>
           </svg>
           <div>
-            <div style="font-family:'Fredoka One',cursive;font-size:20px;color:var(--sun-dk)">{{ kcal.toLocaleString() }}</div>
+            <div style="font-family:var(--display); font-weight:700;font-size:20px;color:var(--sun-dk)">{{ kcal.toLocaleString() }}</div>
             <div style="font-size:11px;font-weight:800;color:var(--muted)">of {{ goal.toLocaleString() }} kcal</div>
             <div :style="`font-size:11px;font-weight:800;color:${kcal > goal ? '#DC2626' : 'var(--leaf-dk)'}`">
               {{ kcal > goal ? `${(kcal - goal).toLocaleString()} over` : `${(goal - kcal).toLocaleString()} left` }}
@@ -207,7 +211,7 @@ function qHabit(id) {
             @mouseover="$event.target.closest('div').style.transform='translateY(-3px)'"
             @mouseout="$event.target.closest('div').style.transform=''"
           >
-            <div style="font-family:'Fredoka One',cursive;font-size:13px;margin-bottom:4px">{{ n.title }}</div>
+            <div style="font-family:var(--display); font-weight:700;font-size:13px;margin-bottom:4px">{{ n.title }}</div>
             <div style="font-size:11px;font-weight:600;opacity:.7;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:pre-line">{{ n.body }}</div>
           </div>
           <div v-else style="color:var(--muted);font-weight:700;font-size:13px;padding:10px 0">No notes yet</div>
@@ -218,21 +222,26 @@ function qHabit(id) {
 </template>
 
 <style scoped>
-.greeting { font-family:'Fredoka One',cursive; font-size:32px }
-.greeting-sub { font-size:14px; font-weight:700; color:var(--muted); margin:3px 0 24px }
-.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px }
-.stat { border-radius:var(--r); padding:20px 18px; color:#fff; position:relative; overflow:hidden; transition:transform .2s,box-shadow .2s; cursor:default }
-@media (hover:hover) and (pointer:fine) {
-  .stat:hover { transform:translateY(-4px); box-shadow:var(--sh-md) }
-}
-.stat.c-sun   { background:linear-gradient(135deg,#FBBF24,#D97706) }
-.stat.c-leaf  { background:linear-gradient(135deg,#22C55E,#15803D) }
-.stat.c-coral { background:linear-gradient(135deg,#F97316,#EA580C) }
-.stat.c-red   { background:linear-gradient(135deg,#EF4444,#DC2626) }
-.stat .se { display:flex; margin-bottom:7px }
-.stat .sn { font-family:'Fredoka One',cursive; font-size:36px; line-height:1; display:block }
-.stat .sl { font-size:10px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; opacity:.85; margin-top:2px }
-.stat .sb { position:absolute; right:-10px; bottom:-12px; opacity:.14; line-height:0; pointer-events:none }
+.greeting { font-family:var(--display); font-weight:800; font-size:clamp(34px,5vw,58px); letter-spacing:-.035em; line-height:1 }
+.greeting-sub { font-size:15px; font-weight:600; color:var(--muted); margin-top:10px }
+.sec-head { margin-bottom:28px }
+.today { margin-bottom:14px }
+.strip { display:grid; grid-template-columns:repeat(4,1fr); padding:14px 4px; margin-bottom:14px }
+.strip > div { display:flex; flex-direction:column-reverse; padding:0 20px; border-left:1px solid var(--border) }
+.strip > div:first-child { border-left:none }
+.strip dt { font-size:12.5px; font-weight:600; color:var(--muted) }
+.strip dd { font-family:var(--display); font-weight:800; font-size:30px; line-height:1.15; font-variant-numeric:tabular-nums }
+.today-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap }
+.today-head h2 { font-family:var(--display); font-weight:800; font-size:28px; letter-spacing:-.02em }
+.today-head span { font-size:13px; font-weight:700; color:var(--muted) }
+.today-head .btn { margin-left:auto; align-self:center }
+.today-track { height:8px; border-radius:8px; background:rgba(20,36,29,.08); margin:12px 0 8px; overflow:hidden }
+.today-track div { height:100%; border-radius:8px; background:var(--sun); transition:width .35s ease }
+.today-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); column-gap:24px }
+.today-item { display:flex; align-items:center; gap:11px; padding:10px 0; cursor:pointer; font-size:14.5px; font-weight:600; min-width:0; overflow-wrap:anywhere }
+.today-item input { width:20px; height:20px; flex-shrink:0; accent-color:var(--sun); cursor:pointer }
+.today-item.done span { text-decoration:line-through; color:var(--muted) }
+.today-empty { font-size:14px; font-weight:600; color:var(--muted); margin-top:10px }
 .dash-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px }
 .dash-full { grid-column:1/-1 }
 .qitem { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border) }
@@ -241,9 +250,9 @@ function qHabit(id) {
 .chk:hover:not(.on) { border-color:var(--sun); background:var(--sun-lt) }
 .chk.on { background:var(--sun); border-color:var(--sun); color:#1A0E00; font-weight:900 }
 .fin-mini-row { display:flex; gap:10px; margin-bottom:10px }
-.fin-mini { flex:1; background:var(--bg); border-radius:var(--r-sm); padding:10px 12px; text-align:center; font-family:'Fredoka One',cursive; font-size:14px }
+.fin-mini { flex:1; background:var(--bg); border-radius:var(--r-sm); padding:10px 12px; text-align:center; font-family:var(--display); font-weight:700; font-size:14px }
 .fin-mini span:first-child { display:flex; justify-content:center; margin-bottom:4px }
-.fin-mini-lbl { font-size:9px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-family:'Nunito',sans-serif; margin-top:2px }
+.fin-mini-lbl { font-size:9px; font-weight:900;   color:var(--muted); font-family:var(--body); margin-top:2px }
 .fin-mini-in  { color:var(--leaf-dk) }
 .fin-mini-out { color:#DC2626 }
 .fin-mini-balance { font-size:12px; font-weight:800; text-align:center; padding:6px 0 0 }
@@ -264,7 +273,7 @@ function qHabit(id) {
 .wr-dash { cursor:pointer }
 .wr-dash-row { display:flex; gap:14px; align-items:flex-start }
 .wr-dash-stats { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px }
-.wr-dash-n { font-family:'Fredoka One',cursive; font-size:30px; line-height:1; color:#BE185D; margin-bottom:4px }
+.wr-dash-n { font-family:var(--display); font-weight:700; font-size:30px; line-height:1; color:#BE185D; margin-bottom:4px }
 .wr-dash-n small { font-size:14px; color:var(--muted) }
 .wr-dash-cat { display:flex; justify-content:space-between; font-size:12px; font-weight:800; background:var(--bg); border-radius:var(--r-xs); padding:6px 10px }
 .wr-dash-empty { font-size:12px; font-weight:700; color:var(--muted) }
@@ -272,13 +281,12 @@ function qHabit(id) {
 .wr-dash-collage { aspect-ratio:1; border-radius:var(--r-sm); overflow:hidden }
 .wr-dash-oname { font-size:11px; font-weight:800; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center }
 @media(max-width:960px) {
-  .stats-row { grid-template-columns:1fr 1fr }
-  .dash-grid  { grid-template-columns:1fr }
+  .dash-grid { grid-template-columns:1fr }
 }
 @media(max-width:600px) {
-  .greeting { font-size:25px }
-  .greeting-sub { font-size:13px; margin-bottom:18px }
-  .stats-row { grid-template-columns:1fr 1fr; gap:9px }
-  .dash-grid  { grid-template-columns:1fr; gap:12px }
+  .strip { grid-template-columns:1fr 1fr; row-gap:14px }
+  .strip > div:nth-child(3) { border-left:none }
+  .greeting-sub { font-size:13px }
+  .dash-grid { gap:12px }
 }
 </style>
