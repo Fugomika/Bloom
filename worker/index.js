@@ -42,7 +42,7 @@ async function telegramRoute(path, request, env, ctx) {
 
   const user = await authorize(request, env)
   if (!user) return json({ error: 'Tidak diizinkan.' }, 401)
-  if (path === 'link') return json({ url: await telegram.linkUrl(env, user) })
+  if (path === 'link') return json({ url: await telegram.linkUrl(env, user, new URL(request.url).origin) })
   if (path === 'setup') return json(await telegram.setup(env, new URL(request.url).origin))
   return json({ error: 'Not found' }, 404)
 }

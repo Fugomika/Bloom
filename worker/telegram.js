@@ -5,6 +5,7 @@ import { rest, uploadObject, removeObject } from './supabase.js'
 const WHISPER = '@cf/openai/whisper-large-v3-turbo'
 const MAX_IMAGE_BYTES = 3_500_000
 const MAX_AUDIO_SECONDS = 180
+const MAX_AUDIO_BYTES = 5_000_000
 const LINK_TTL = 30 * 60
 const WIB_OFFSET = 7 * 3600 * 1000
 const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
@@ -190,9 +191,9 @@ async function handleEntry(env, msg, link) {
   let image = null
   let imageBytes = null
 
-  const voice = msg.voice || msg.audio
+  const voice = msg.voice || msg.audio || (msg.document?.mime_type?.startsWith('audio/') ? msg.document : null)
   if (voice) {
-    if (voice.duration > MAX_AUDIO_SECONDS) return reply(env, msg, 'Pesan suaranya kepanjangan, maksimal 3 menit ya.')
+    if (voice.duration > MAX_AUDIO_SECONDS || voice.file_size > MAX_AUDIO_BYTES) return reply(env, msg, 'Pesan suaranya kepanjangan, maksimal 3 menit ya.')
     transcript = await transcribe(env, await download(env, voice.file_id))
     if (!transcript) return reply(env, msg, 'Suaranya tidak kedengaran jelas, coba ulangi atau ketik saja.')
     text = [transcript, text].filter(Boolean).join('\n')
@@ -249,10 +250,9 @@ async function handleEntry(env, msg, link) {
     const rows = p.transactions.map(t => ({ id: crypto.randomUUID(), user_id: userId, ...t, date, at: Date.now() }))
     await rest(env, 'finance_transactions', { method: 'POST', body: rows })
     batch.txs.push(...rows.map(r => r.id))
-    if (lines.length) lines.push('')
-    for (const t of rows) {
-      lines.push(`${t.type === 'income' ? '💰' : '💸'} <b>${rp(t.amount)}</b> · ${CATEGORY_LABELS[t.category]} · ${esc(t.note)}`)
-    }
+    rows.forEach((t, i) => {
+      lines.push(`${i === 0 && lines.length ? '\n' : ''}${t.type === 'income' ? '💰' : '💸'} <b>${rp(t.amount)}</b> · ${CATEGORY_LABELS[t.category]} · ${esc(t.note)}`)
+    })
   }
 
   if (!batch.meals.length && !batch.txs.length) return reply(env, msg, 'Aku tidak menemukan makanan atau nominal transaksi di situ. Coba tulis lebih jelas ya.')
@@ -298,17 +298,20 @@ export async function webhook(request, env, ctx) {
   return new Response('ok')
 }
 
-export async function linkUrl(env, user) {
-  const me = await tg(env, 'getMe', {})
-  return `https://t.me/${me.username}?start=${await makeLinkCode(env, user.id)}`
+// Re-registering the webhook here means a rotated bot token heals itself the next time
+// someone presses "Hubungkan Telegram"
+export async function linkUrl(env, user, origin) {
+  const { username } = await setup(env, origin)
+  return `https://t.me/${username}?start=${await makeLinkCode(env, user.id)}`
 }
 
 export async function setup(env, origin) {
+  // Local `wrangler dev` must never repoint the production bot at localhost
+  if (!origin.startsWith('https://')) return { username: (await tg(env, 'getMe', {})).username }
   await tg(env, 'setWebhook', {
     url: `${origin}/api/telegram/webhook`,
     secret_token: await webhookSecret(env),
     allowed_updates: ['message'],
-    drop_pending_updates: true,
   })
   await tg(env, 'setMyCommands', {
     commands: [
