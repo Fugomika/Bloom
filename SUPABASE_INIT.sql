@@ -67,6 +67,14 @@ CREATE TABLE partners (
   partner_name TEXT DEFAULT 'Pasangan'
 );
 
+-- Telegram account → Bloom user, written only by the Worker after a signed /start link
+CREATE TABLE telegram_links (
+  tg_id      BIGINT PRIMARY KEY,
+  user_id    UUID NOT NULL UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
+  last_batch JSONB,
+  linked_at  TIMESTAMPTZ DEFAULT now()
+);
+
 CREATE TABLE workouts (
   id        TEXT PRIMARY KEY,
   user_id   UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -201,8 +209,10 @@ ALTER TABLE reading_goals ENABLE ROW LEVEL SECURITY;
 ALTER TABLE settings       ENABLE ROW LEVEL SECURITY;
 ALTER TABLE body_logs      ENABLE ROW LEVEL SECURITY;
 ALTER TABLE partners       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE telegram_links ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "own partner row" ON partners FOR SELECT USING (auth.uid() = user_id);
+CREATE POLICY "own telegram link" ON telegram_links FOR SELECT USING (auth.uid() = user_id);
 
 CREATE FUNCTION is_partner(owner UUID) RETURNS BOOLEAN
 LANGUAGE sql STABLE

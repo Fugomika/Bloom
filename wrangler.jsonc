@@ -19,5 +19,7 @@
     "SUPABASE_URL": "https://iiagrugnjsgerxqintka.supabase.co",
     "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlpYWdydWduanNnZXJ4cWludGthIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3NTk0MTAsImV4cCI6MjA5NzMzNTQxMH0.c5MfBLUl0FDUp0JfLmSPbUA9O8d2QY0MysO2yqUBDwY"
   },
+  // Workers AI (Whisper) transcribes Telegram voice notes
+  "ai": { "binding": "AI" },
   "observability": { "enabled": true }
 }

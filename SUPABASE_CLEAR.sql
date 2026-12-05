@@ -10,6 +10,7 @@ DROP TABLE IF EXISTS finance_transactions;
 DROP TABLE IF EXISTS watchlist;
 DROP TABLE IF EXISTS life_calendars;
 DROP TABLE IF EXISTS workouts;
+DROP TABLE IF EXISTS telegram_links;
 DROP TABLE IF EXISTS meals;
 DROP TABLE IF EXISTS body_logs;
 DROP TABLE IF EXISTS notes;

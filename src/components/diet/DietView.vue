@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import {
   DB, myId, addMeal, updateMeal, deleteMeal, uploadMealImage, removeItemImage,
   saveBodyLog, deleteBodyLog, saveSettings, ensureImageUrls, imageUrls,
@@ -17,6 +17,35 @@ const targets = computed(() => {
   const src = who.value === 'partner' && DB.partner ? DB.partner : DB.settings
   return { kcal: src.calorieGoal, ...src.dietTargets }
 })
+
+// ── Telegram bot ───────────────────────────────────────────────
+const tgLinked = ref(false)
+const tgBusy = ref(false)
+
+onMounted(async () => {
+  const { data } = await supabase.from('telegram_links').select('tg_id').eq('user_id', myId()).maybeSingle()
+  tgLinked.value = !!data
+})
+
+async function linkTelegram() {
+  if (tgBusy.value) return
+  tgBusy.value = true
+  // Open the window inside the click so popup blockers allow it, then point it at the link
+  const win = window.open('', '_blank')
+  try {
+    const { data: { session } } = await supabase.auth.getSession()
+    const res = await fetch('/api/telegram/link', { method: 'POST', headers: { authorization: `Bearer ${session?.access_token}` } })
+    const body = await res.json()
+    if (!res.ok) throw new Error(body.error)
+    if (win) win.location.href = body.url
+    else location.href = body.url
+  } catch (err) {
+    win?.close()
+    alert(err.message || 'Gagal membuat link Telegram.')
+  } finally {
+    tgBusy.value = false
+  }
+}
 
 function num(v) {
   const n = parseFloat(String(v ?? '').replace(',', '.'))
@@ -339,7 +368,10 @@ function saveTargets() {
         <div class="meter-foot">
           <span v-if="uncounted" class="warn">{{ uncounted }} catatan belum dihitung, total belum lengkap</span>
           <span v-else></span>
-          <button v-if="who === 'me'" class="link" @click="openTargets">Ubah target</button>
+          <span v-if="who === 'me'" class="foot-links">
+            <button class="link" :disabled="tgBusy" @click="linkTelegram">{{ tgLinked ? 'Telegram ✓' : '📲 Hubungkan Telegram' }}</button>
+            <button class="link" @click="openTargets">Ubah target</button>
+          </span>
         </div>
       </div>
 
@@ -540,6 +572,7 @@ input[type=time] {
 .meter-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; min-height:20px }
 .warn { font-size:12px; font-weight:800; color:#B45309 }
 .link { border:none; background:none; font-family:inherit; font-size:12px; font-weight:900; color:var(--muted); text-decoration:underline; cursor:pointer; padding:4px 0; white-space:nowrap }
+.foot-links { display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end }
 
 .composer { margin-bottom:18px; padding:16px }
 .composer textarea { resize:vertical; min-height:60px }
