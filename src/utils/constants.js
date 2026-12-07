@@ -25,6 +25,9 @@ export const INCOME_CATEGORIES = [
   { key: 'other_inc', label: 'Lainnya',   icon: '📦', color: '#94A3B8' },
 ]
 
+// Balancing entry written by "Reset saldo": moves the balance, never counts as income or spending
+export const ADJUST_CATEGORY = { key: 'adjust', label: 'Reset saldo', icon: '🔄', color: '#64748B' }
+
 export const WARDROBE_CATEGORIES = [
   { key: 'top',       label: 'Atasan',        icon: '👚', color: '#EC4899' },
   { key: 'tshirt',    label: 'Kaos',          icon: '👕', color: '#3B82F6' },

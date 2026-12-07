@@ -1,21 +1,23 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { DB, addTransaction, updateTransaction, deleteTransaction, saveSettings } from '../../composables/useStore.js'
-import { uid, today, thisYM, fmtDate, fmtIDR } from '../../utils/date.js'
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../../utils/constants.js'
+import { uid, today, localDate, thisYM, fmtDate, fmtIDR } from '../../utils/date.js'
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, ADJUST_CATEGORY } from '../../utils/constants.js'
 import AppIcon from '../ui/AppIcon.vue'
 
-const ALL_CATS = [...INCOME_CATEGORIES, ...EXPENSE_CATEGORIES]
+const ALL_CATS = [...INCOME_CATEGORIES, ...EXPENSE_CATEGORIES, ADJUST_CATEGORY]
+const isAdjust = t => t.category === ADJUST_CATEGORY.key
+const signed = t => (t.type === 'income' ? t.amount : -t.amount)
 function catInfo(key) {
   return ALL_CATS.find(c => c.key === key) || EXPENSE_CATEGORIES[EXPENSE_CATEGORIES.length - 1]
 }
 
 // ── Stats ──────────────────────────────────────────────────────
 const ym = computed(() => thisYM())
-const txThisMonth = computed(() => DB.finance.filter(t => t.date.slice(0, 7) === ym.value))
+const txThisMonth = computed(() => DB.finance.filter(t => t.date.slice(0, 7) === ym.value && !isAdjust(t)))
 const incomeMonth  = computed(() => txThisMonth.value.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0))
 const expenseMonth = computed(() => txThisMonth.value.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0))
-const balance = computed(() => DB.finance.reduce((s, t) => s + (t.type === 'income' ? t.amount : -t.amount), 0))
+const balance = computed(() => DB.finance.reduce((s, t) => s + signed(t), 0))
 
 // ── List + filter ──────────────────────────────────────────────
 const tFilter = ref('all')
@@ -35,7 +37,7 @@ const grouped = computed(() => {
 })
 
 function dayTotal(txs) {
-  return txs.reduce((s, t) => s + (t.type === 'income' ? t.amount : -t.amount), 0)
+  return txs.reduce((s, t) => s + signed(t), 0)
 }
 
 // ── Category breakdown (this month, expense) ──────────────────
@@ -134,6 +136,35 @@ function save() {
   closeModal()
 }
 
+// ── Reset saldo ────────────────────────────────────────────────
+// Old transactions stay; one balancing entry on the chosen date brings the balance to the target
+const showReset = ref(false)
+const rDate   = ref('')
+const rTarget = ref('0')
+
+function openReset() {
+  const lastOfPrevMonth = new Date()
+  lastOfPrevMonth.setDate(0)
+  rDate.value = localDate(lastOfPrevMonth)
+  rTarget.value = '0'
+  showReset.value = true
+}
+
+const resetUntil   = computed(() => DB.finance.filter(t => t.date <= rDate.value))
+const resetBalance = computed(() => resetUntil.value.reduce((s, t) => s + signed(t), 0))
+const resetLast    = computed(() => resetUntil.value.filter(t => !isAdjust(t)).map(t => t.date).sort().pop() || '')
+const resetDiff    = computed(() => (parseFloat(rTarget.value) || 0) - resetBalance.value)
+
+function doReset() {
+  const diff = resetDiff.value
+  if (!rDate.value || !diff) return
+  addTransaction({
+    id: uid(), type: diff > 0 ? 'income' : 'expense', amount: Math.abs(diff), category: ADJUST_CATEGORY.key,
+    date: rDate.value, note: resetLast.value ? `Catatan terakhir ${fmtDate(resetLast.value)}` : '', at: Date.now(),
+  })
+  showReset.value = false
+}
+
 // ── Inline delete confirm ──────────────────────────────────────
 const deleteConfirmId = ref(null)
 function confirmDelete(id) { deleteConfirmId.value = id }
@@ -176,7 +207,10 @@ const EMPTY_MSG = {
     <div class="fin-top-row">
       <button class="btn btn-leaf" @click="openAdd('income')">＋ Pemasukan</button>
       <button class="btn btn-red"  @click="openAdd('expense')">＋ Pengeluaran</button>
-      <button class="btn btn-ghost fin-budget-btn" @click="openBudgetModal"><AppIcon name="target" :size="14" /> Atur Budget</button>
+      <span class="fin-side-btns">
+        <button class="btn btn-ghost" @click="openReset">🔄 Reset saldo</button>
+        <button class="btn btn-ghost" @click="openBudgetModal"><AppIcon name="target" :size="14" /> Atur Budget</button>
+      </span>
     </div>
 
     <div class="fin-grid">
@@ -309,6 +343,36 @@ const EMPTY_MSG = {
       </div>
     </div>
 
+    <!-- Reset saldo Modal -->
+    <div class="overlay" :class="{ open: showReset }" @click.self="showReset = false">
+      <div class="modal">
+        <div class="modal-head">Reset saldo</div>
+        <p class="fin-budget-sub">Buat mulai lagi tanpa mengisi yang terlewat. Transaksi lama tidak dihapus: satu catatan penyesuaian ditambahkan di tanggal yang kamu pilih.</p>
+
+        <div class="form-row">
+          <div class="fg">
+            <label>Reset per tanggal</label>
+            <input type="date" v-model="rDate" :max="today()" />
+          </div>
+          <div class="fg">
+            <label>Saldo jadi (Rp)</label>
+            <input type="number" v-model="rTarget" placeholder="0" @keydown.enter="doReset" />
+          </div>
+        </div>
+
+        <div v-if="rDate" class="fin-reset-info">
+          <div><span>Saldo tercatat per {{ fmtDate(rDate) }}</span><b>{{ fmtIDR(resetBalance) }}</b></div>
+          <div><span>Catatan terakhir sebelum itu</span><b>{{ resetLast ? fmtDate(resetLast) : 'belum ada' }}</b></div>
+          <div><span>Penyesuaian</span><b :class="resetDiff >= 0 ? 'fs-pos-text' : 'fs-neg-text'">{{ resetDiff >= 0 ? '+' : '-' }}{{ fmtIDR(Math.abs(resetDiff)) }}</b></div>
+        </div>
+
+        <div class="modal-foot">
+          <button class="btn btn-ghost" @click="showReset = false">Batal</button>
+          <button class="btn btn-sun" :disabled="!rDate || !resetDiff" @click="doReset">Reset</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Budget Modal -->
     <div class="overlay" :class="{ open: showBudgetModal }" @click.self="showBudgetModal = false">
       <div class="modal">
@@ -350,7 +414,10 @@ const EMPTY_MSG = {
 
 /* ── Top row ─────────────────────────────────────────────────── */
 .fin-top-row { display:flex; gap:10px; align-items:center; margin-bottom:18px; flex-wrap:wrap }
-.fin-budget-btn { margin-left:auto }
+.fin-side-btns { margin-left:auto; display:flex; gap:10px }
+.fin-reset-info { display:flex; flex-direction:column; gap:8px; padding:12px 14px; border-radius:14px; background:var(--bg, rgba(0,0,0,.04)); font-size:13px; font-weight:700; margin-bottom:6px }
+.fin-reset-info > div { display:flex; justify-content:space-between; gap:12px }
+.fin-reset-info span { color:var(--muted) }
 
 /* ── Layout ──────────────────────────────────────────────────── */
 .fin-grid { display:grid; grid-template-columns:1.6fr 1fr; gap:18px; align-items:start }
@@ -445,7 +512,8 @@ const EMPTY_MSG = {
   .fin-stats { grid-template-columns:1fr; gap:9px }
   /* income + expense split the first row; budget spans full width below */
   .fin-top-row > .btn-leaf, .fin-top-row > .btn-red { flex:1; justify-content:center; padding:13px 14px; font-size:14px }
-  .fin-budget-btn { flex:1 0 100%; margin-left:0; justify-content:center; padding:12px 14px }
+  .fin-side-btns { flex:1 0 100%; margin-left:0 }
+  .fin-side-btns > .btn { flex:1; justify-content:center; padding:12px 14px }
   .fin-cat-grid { grid-template-columns:repeat(3,1fr) }
   .fin-item { padding:10px 12px; gap:10px }
   .fin-amount { font-size:13px }

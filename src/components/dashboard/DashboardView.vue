@@ -33,7 +33,7 @@ const kcal = computed(() => todayKcal())
 const goal = computed(() => DB.settings.calorieGoal)
 const calPct = computed(() => Math.min(kcal.value / goal.value, 1))
 
-const finThisMonth  = computed(() => DB.finance.filter(t => t.date.slice(0, 7) === thisYM()))
+const finThisMonth  = computed(() => DB.finance.filter(t => t.date.slice(0, 7) === thisYM() && t.category !== 'adjust'))
 const finIncome     = computed(() => finThisMonth.value.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0))
 const finExpense    = computed(() => finThisMonth.value.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0))
 const finBalance    = computed(() => DB.finance.reduce((s, t) => s + (t.type === 'income' ? t.amount : -t.amount), 0))

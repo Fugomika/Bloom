@@ -150,7 +150,7 @@ async function handleToday(env, msg, userId) {
   const now = wib(Date.now())
   const [{ meals, line }, txs] = await Promise.all([
     dayTotals(env, userId, now.date),
-    rest(env, `finance_transactions?select=type,amount,category,note&user_id=eq.${userId}&date=eq.${now.date}&order=at.asc`),
+    rest(env, `finance_transactions?select=type,amount,category,note&user_id=eq.${userId}&date=eq.${now.date}&category=neq.adjust&order=at.asc`),
   ])
   const parts = ['<b>Rekap hari ini</b>']
   parts.push(meals.length
