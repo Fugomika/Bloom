@@ -23,6 +23,8 @@ Setelah build ulang, macOS bisa meminta izin akses Keychain lagi (tanda tangan a
 ### Android: `widgets/android/build.sh`
 Java tanpa Gradle dan tanpa library: aapt2 → javac → d8 → apksigner. Minimal Android 12, karena memakai `RemoteCollectionItems`. API lama (`RemoteViewsService`) membuat angka di judul widget tertinggal saat dites. Token dienkripsi dengan Android Keystore. Sync otomatis tiap 30 menit (batas minimum Android), selain itu lewat tombol ↻ atau setiap kamu mencentang.
 
+Ukuran widget: default 4×4 sel, bisa dikecilkan sampai 3×2 (`minResizeWidth`/`minResizeHeight` di `res/xml/widget_info.xml`; rumus Android: 70 × sel − 30 dp).
+
 APK ditandatangani dengan `~/.android/bloom-widget.keystore`. **Backup file itu**: tanpa kunci yang sama, update tidak bisa dipasang di atas app lama.
 
     ./widgets/android/build.sh
