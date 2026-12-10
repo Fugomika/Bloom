@@ -31,17 +31,28 @@ public class TaskWidget extends AppWidgetProvider {
             try {
                 if (job != null) job.run();
             } catch (Exception e) {
-                error = String.valueOf(e.getMessage());
+                error = message(c, e);
             }
             try {
-                if (Api.loggedIn(c)) Api.sync(c);
+                if (Api.loggedIn(c)) {
+                    Api.sync(c);
+                    Api.prefs(c).edit().putLong("synced", System.currentTimeMillis()).apply();
+                }
             } catch (Exception e) {
-                if (error.isEmpty()) error = String.valueOf(e.getMessage());
+                if (error.isEmpty()) error = message(c, e);
             }
             Api.prefs(c).edit().putString("error", error).commit();
             redraw(c);
             if (after != null) after.run();
         });
+    }
+
+    // Raw exception text like "Unable to resolve host …" means nothing on a home screen
+    static String message(Context c, Exception e) {
+        if (e instanceof Api.Failure || !(e instanceof java.io.IOException)) return String.valueOf(e.getMessage());
+        long synced = Api.prefs(c).getLong("synced", 0);
+        return synced == 0 ? "Tidak ada internet, tap ↻ untuk coba lagi"
+                : "Tidak ada internet · data terakhir " + new java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).format(new Date(synced));
     }
 
     static void redraw(Context c) {

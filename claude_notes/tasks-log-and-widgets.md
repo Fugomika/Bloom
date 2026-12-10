@@ -25,6 +25,10 @@ Java tanpa Gradle dan tanpa library: aapt2 → javac → d8 → apksigner. Minim
 
 Ukuran widget: default 4×4 sel, bisa dikecilkan sampai 3×2 (`minResizeWidth`/`minResizeHeight` di `res/xml/widget_info.xml`; rumus Android: 70 × sel − 30 dp).
 
+Preview di daftar widget memakai `res/layout/widget_preview.xml` (`android:previewLayout`), yaitu layout statis tanpa `ListView`. Tanpa ini, One UI (Samsung) mencoba merender `initialLayout` sebagai preview. Layout itu berisi `ListView` yang belum punya data, jadi pickernya menampilkan "Couldn't add widget". Layout preview harus dijaga tetap mirip dengan `widget.xml` kalau tampilannya diubah.
+
+Error jaringan (mis. `UnknownHostException` saat HP baru bangun dari Doze atau sinyal hilang) tidak lagi ditampilkan mentah. Widget menulis "Tidak ada internet · data terakhir HH:mm" dan tetap menampilkan task dari cache. Waktunya diambil dari sinkron terakhir yang berhasil (`synced` di SharedPreferences). Error dari server (`Api.Failure`, mis. sesi kedaluwarsa) tetap ditampilkan apa adanya.
+
 APK ditandatangani dengan `~/.android/bloom-widget.keystore`. **Backup file itu**: tanpa kunci yang sama, update tidak bisa dipasang di atas app lama.
 
     ./widgets/android/build.sh

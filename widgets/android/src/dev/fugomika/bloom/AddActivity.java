@@ -32,7 +32,11 @@ public class AddActivity extends Activity {
             }));
             return true;
         });
-        setContentView(input);
+        android.widget.FrameLayout box = new android.widget.FrameLayout(this);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, 0, pad, pad / 2);
+        box.addView(input);
+        setContentView(box);
         input.requestFocus();
     }
 }
